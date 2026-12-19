@@ -27,8 +27,11 @@ Cuối cùng Nguyễn Quốc An gộp các file trong `report/` theo thứ tự 
 ## Điều kiện bàn giao (mọi lượt)
 1. Test của phần mình chạy đạt.
 2. File báo cáo của phần mình đã trả lời đủ câu hỏi được giao.
-3. Đã commit, chỉ gồm file của phần mình.
-4. Đã nhắn người lượt sau.
+3. Đã commit trên nhánh của mình, chỉ gồm file của phần mình, và đã push.
+4. Đã nhắn Nguyễn Quốc An.
+5. An kiểm tra, gộp nhánh vào `main` và báo người lượt sau.
+
+Quy trình git xem [00-README.md](00-README.md).
 
 ## Rủi ro
 - Một lượt trễ thì các lượt sau phải chờ. Riêng lượt 2 và 3 không phụ thuộc code lượt trước nên có thể làm song song nếu gấp.
