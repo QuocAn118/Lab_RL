@@ -51,6 +51,18 @@ random rollouts -> Transitions -> discretize(bins) -> Model (P̂, R̂)
 | `policy_iteration.policy_iteration(model, gamma, tol)` | → như trên, thêm số sweep đánh giá |
 | `evaluate.evaluate(policy, bins, episodes, seed)` | → mảng reward |
 
+### Biểu đồ
+Mỗi người viết hàm vẽ trong module của mình, ảnh lưu vào `results/`. Trục có tên và đơn vị, có chú thích khi nhiều đường.
+
+| # | File | Nội dung | Hàm | Người vẽ |
+| --- | --- | --- | --- | --- |
+| 1 | `random_learning_curve.png` | reward theo episode của Random Agent, hai môi trường | `random_agent.plot_learning_curve` | Nguyễn Thị Vân Anh |
+| 2 | `reward_by_bins.png` | reward theo số bins | `discretize.plot_reward_by_bins` | Nguyễn Thanh Bình |
+| 3 | `reward_by_samples.png` | reward và % cặp (s,a) đã thấy theo số episodes | `model.plot_reward_by_samples` | Huỳnh Công Xuân Bảo |
+| 4 | `vi_convergence.png` | mức thay đổi của V qua từng vòng VI | `value_iteration.plot_convergence` | Hồ Hữu An |
+| 5 | `vi_vs_pi_cost.png` | số lượt quét và thời gian của VI, PI | `policy_iteration.plot_cost` | Nguyễn Hoàng Đăng |
+| 6 | `reward_comparison.png` | reward của Random, VI, PI | `evaluate.plot_rewards` | Phạm Hải Đăng |
+
 `bins` không hợp lệ (< 1) hoặc số episodes < 1 thì báo `ValueError`.
 
 ### Quyết định và lý do

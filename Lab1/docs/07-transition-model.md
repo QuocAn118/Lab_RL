@@ -6,7 +6,7 @@
 Thu transitions bằng random agent, ước lượng P̂(s'|s,a) = count(s,a,s') / count(s,a) và R̂(s,a) (mục 4c).
 
 ## File phải nộp
-`src/model.py`, `tests/test_model.py`, `report/07-transition-model.md`, dòng của mình trong `11-ai-usage.md`.
+`src/model.py`, `tests/test_model.py`, `results/reward_by_samples.png` (sau lượt 7), `report/07-transition-model.md`, dòng của mình trong `11-ai-usage.md`.
 
 ## Hàm và dữ liệu cần viết
 **`collect_transitions(episodes, seed=0)`** trả về dict các mảng numpy cùng độ dài: `obs` (N,4), `action`, `reward`, `next_obs` (N,4), `terminated` (bool), `episode` (đánh số từ 0).
@@ -27,6 +27,8 @@ Thu transitions bằng random agent, ước lượng P̂(s'|s,a) = count(s,a,s')
 
 **`q_values(model, V, gamma=0.99)`**: `V` dài `n_states + 1`; trả về `(n_states, 2)` với Q = R̂ + γ Σ P̂ V(s'); (s,a) chưa thấy thì Q = 0.
 
+**`plot_reward_by_samples(results, path)`** vẽ từ nội dung `results.json`, lấy các dòng 10 bins: hai biểu đồ cạnh nhau, trục ngang là số episodes (thang log), một bên là `reward_mean`, một bên là `sa_visited_pct`, lấy trung bình 5 seed kèm thanh độ lệch chuẩn. Chạy `python src/model.py` để vẽ lại.
+
 ## Cần test
 Tổng `P_prob` của mỗi (s,a) đã thấy bằng 1; dữ liệu tự tạo cho P̂, R̂ đúng như tính tay; `terminated` đi về state thất bại; `q_values` đúng trên ví dụ nhỏ. Không lập bảng P̂ đầy đủ (quá lớn).
 
@@ -35,7 +37,7 @@ Tổng `P_prob` của mỗi (s,a) đã thấy bằng 1; dữ liệu tự tạo c
 2. Model ước lượng có chính xác không?
 
 ## Bổ sung sau lượt 7
-Lấy kết quả 100, 500, 1.000, 10.000 episodes trong `results/results.json` để trả lời hai câu trên bằng số liệu.
+Lấy kết quả 100, 500, 1.000, 10.000 episodes trong `results/results.json`, vẽ `results/reward_by_samples.png` và trả lời hai câu trên bằng số liệu.
 
 ## Xong khi
-Test đạt; báo cáo mô tả cách ước lượng, số liệu chờ lượt 7 ghi rõ là chờ.
+Test đạt; báo cáo mô tả cách ước lượng, số liệu và biểu đồ chờ lượt 7 ghi rõ là chờ.

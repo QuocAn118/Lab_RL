@@ -32,6 +32,7 @@ Python 3.13; `gymnasium`, `numpy`, `matplotlib`; chạy bằng CPU. Code tách m
 - Random Agent chạy ít nhất 100 episodes trên cả hai môi trường và có biểu đồ learning curve.
 - Policy từ DP có reward trung bình (100 episodes) cao hơn Random Agent trên CartPole.
 - Có số liệu đo cho câu hỏi về số bins và số samples.
+- Có đủ 6 file biểu đồ trong `results/` (danh sách ở [02-design.md](02-design.md)), tạo lại được từ code.
 - Mỗi câu hỏi trong đề có câu trả lời.
 - Test chạy đạt; lệnh chạy trong README dùng được.
 
