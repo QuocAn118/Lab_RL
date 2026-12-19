@@ -24,7 +24,7 @@ Nhóm 7 thành viên thực hiện; giảng viên chấm bài.
 
 ### Thí nghiệm
 - Số bins mỗi chiều: 5, 10, 15 (tương ứng 625, 10.000, 50.625 state).
-- Số episodes thu samples: 500, 2.000, 10.000, 30.000.
+- Số episodes thu samples: 100, 500, 1.000, 10.000.
 - 5 seed cho mỗi cấu hình; báo trung bình ± độ lệch chuẩn giữa các seed.
 
 ### Ràng buộc
@@ -41,14 +41,14 @@ Python 3.13; `gymnasium`, `numpy`, `matplotlib`; chạy bằng CPU. Code tách m
 - Hệ số chiết khấu γ = 0,99.
 
 ### Phân công dự kiến
-Mỗi thành viên viết code, test và phần báo cáo của module mình. Tên thành viên chưa có.
+Mỗi thành viên viết code, test và phần báo cáo của module mình.
 
 | Thành viên | Code | Báo cáo / tài liệu |
 | --- | --- | --- |
-| TV1 | `env_info` | Mục 2; `README.md`, `AI_Usage.md` |
-| TV2 | `random_agent`, learning curve | Mục 3 |
-| TV3 | `discretize`, thí nghiệm số bins | Mục 4a, 4b |
-| TV4 | `model` (P̂, R̂), thí nghiệm số samples | Mục 4c |
-| TV5 | Value Iteration | Mục 4d (VI) |
-| TV6 | Policy Iteration | Mục 4d (PI, so sánh với VI) |
-| TV7 | `evaluate`, file chạy chính | Mục 4e, 5 |
+| Nguyễn Quốc An | `env_info` | Mục 2; `README.md`, `AI_Usage.md` |
+| Nguyễn Thị Vân Anh | `random_agent`, learning curve | Mục 3 |
+| Nguyễn Thanh Bình | `discretize`, thí nghiệm số bins | Mục 4a, 4b |
+| Huỳnh Công Xuân Bảo | `model` (P̂, R̂), thí nghiệm số samples | Mục 4c |
+| Hồ Hữu An | Value Iteration | Mục 4d (VI) |
+| Nguyễn Hoàng Đăng | Policy Iteration | Mục 4d (PI, so sánh với VI) |
+| Phạm Hải Đăng | `evaluate`, file chạy chính | Mục 4e, 5 |
