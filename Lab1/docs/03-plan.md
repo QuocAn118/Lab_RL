@@ -6,7 +6,7 @@ Làm theo lượt: người trước bàn giao xong thì người sau mới bắ
 | Lượt | Người | Phải nộp | Nhận từ lượt trước | Cách kiểm chứng | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Nguyễn Quốc An | tài liệu chung, hướng dẫn cho 6 bạn | — | cả nhóm đọc được và biết việc của mình | Xong |
-| 1 | Nguyễn Quốc An | `pytest.ini`, `src/env_info.py`, `tests/test_env_info.py`, `report/04-environment.md` | — | test đúng số chiều observation và số action của hai môi trường | Chưa làm |
+| 1 | Nguyễn Quốc An | `pytest.ini`, `src/env_info.py`, `tests/test_env_info.py`, `report/04-environment.md` | — | test đúng số chiều observation và số action của hai môi trường | Xong |
 | 2 | Nguyễn Thị Vân Anh | `src/random_agent.py`, test, biểu đồ 1, `report/05-random-agent.md` | cấu trúc thư mục và cách chạy test | chạy ≥ 100 episodes trên hai môi trường, có biểu đồ | Chưa làm |
 | 3 | Nguyễn Thanh Bình | `src/discretize.py`, test, `report/06-mdp-discretization.md` | — | test giá trị giữa khoảng, ngoài khoảng, `bins` không hợp lệ | Chưa làm |
 | 4 | Huỳnh Công Xuân Bảo | `src/model.py`, test, `report/07-transition-model.md` | `discretize` | tổng P̂ của mỗi (s,a) đã thấy bằng 1 | Chưa làm |
