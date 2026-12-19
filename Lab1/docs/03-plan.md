@@ -22,6 +22,8 @@ Các thí nghiệm cần đủ mọi module nên phần số liệu được b�
 | Nguyễn Thanh Bình | kết quả 5/10/15 bins vào `06-mdp-discretization.md` | `results/` |
 | Huỳnh Công Xuân Bảo | kết quả 100/500/1.000/10.000 episodes vào `07-transition-model.md` | `results/` |
 
+Riêng Hồ Hữu An trả lời câu "phương pháp nào hội tụ nhanh hơn" sau lượt 6, bằng số liệu của Nguyễn Hoàng Đăng.
+
 Cuối cùng Nguyễn Quốc An gộp các file trong `report/` theo thứ tự số và kiểm tra lại toàn bộ.
 
 ## Điều kiện bàn giao (mọi lượt)

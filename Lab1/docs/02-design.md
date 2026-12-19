@@ -27,7 +27,7 @@ Lab1/
 | --- | --- |
 | Transitions | `obs`, `action`, `reward`, `next_obs`, `terminated`, `episode`; lưu observation liên tục, chưa rời rạc hóa |
 | State | chỉ số `0..bins⁴−1`, thêm một state **thất bại** `bins⁴` có V = 0 |
-| Model | P̂ lưu thưa (chỉ các bộ (s,a,s') đã thấy), R̂(s,a), số mẫu của (s,a) |
+| Model | P̂ lưu thưa (chỉ các bộ (s,a,s') đã thấy), R̂(s,a), số mẫu của (s,a); tên thuộc tính xem [07-guide-transition-model.md](07-guide-transition-model.md) |
 | Policy | mảng `bins⁴` phần tử, mỗi phần tử là action 0 hoặc 1 |
 
 ### Data flow
