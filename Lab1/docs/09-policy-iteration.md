@@ -13,7 +13,7 @@ Viết Policy Iteration gồm Policy Evaluation và Policy Improvement (mục 4d
 | --- | --- | --- |
 | `policy_iteration(model, gamma=0.99, tol=1e-6)` | `Model` | `(policy, V, info)` |
 
-- Định dạng `policy`, `V` giống [Value Iteration](08-guide-value-iteration.md).
+- Định dạng `policy`, `V` giống [Value Iteration](08-value-iteration.md).
 - `info`: `{"iters": số lần cải thiện policy, "eval_sweeps": tổng số lượt quét khi đánh giá, "sec": thời gian}`.
 - Dừng khi policy không đổi.
 

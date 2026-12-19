@@ -18,7 +18,7 @@ Lab1/
   tests/                 # test_<module>.py
   results/               # results.json, biểu đồ
   docs/                  # 00-README, 01-define, 02-design, 03-plan,
-                         # 05..10-guide-*, 11-ai-usage
+                         # 05..10: hướng dẫn từng thành viên, 11-ai-usage
   report/                # 04..10: mỗi thành viên một file báo cáo
 ```
 
@@ -27,7 +27,7 @@ Lab1/
 | --- | --- |
 | Transitions | `obs`, `action`, `reward`, `next_obs`, `terminated`, `episode`; lưu observation liên tục, chưa rời rạc hóa |
 | State | chỉ số `0..bins⁴−1`, thêm một state **thất bại** `bins⁴` có V = 0 |
-| Model | P̂ lưu thưa (chỉ các bộ (s,a,s') đã thấy), R̂(s,a), số mẫu của (s,a); tên thuộc tính xem [07-guide-transition-model.md](07-guide-transition-model.md) |
+| Model | P̂ lưu thưa (chỉ các bộ (s,a,s') đã thấy), R̂(s,a), số mẫu của (s,a); tên thuộc tính xem [07-transition-model.md](07-transition-model.md) |
 | Policy | mảng `bins⁴` phần tử, mỗi phần tử là action 0 hoặc 1 |
 
 ### Data flow
