@@ -1,0 +1,35 @@
+# Lab 1 — 03. Plan
+
+## Thứ tự làm việc
+Làm theo lượt: người trước bàn giao xong thì người sau mới bắt đầu.
+
+| Lượt | Người | Phải nộp | Nhận từ lượt trước | Cách kiểm chứng | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Nguyễn Quốc An | tài liệu chung, hướng dẫn cho 6 bạn | — | cả nhóm đọc được và biết việc của mình | Đang làm |
+| 1 | Nguyễn Quốc An | `pytest.ini`, `src/env_info.py`, `tests/test_env_info.py`, `report/04-environment.md` | — | test đúng số chiều observation và số action của hai môi trường | Chưa làm |
+| 2 | Nguyễn Thị Vân Anh | `src/random_agent.py`, test, biểu đồ, `report/05-random-agent.md` | cấu trúc thư mục và cách chạy test | chạy ≥ 100 episodes trên hai môi trường, có biểu đồ | Chưa làm |
+| 3 | Nguyễn Thanh Bình | `src/discretize.py`, test, `report/06-mdp-discretization.md` | — | test giá trị giữa khoảng, ngoài khoảng, `bins` không hợp lệ | Chưa làm |
+| 4 | Huỳnh Công Xuân Bảo | `src/model.py`, test, `report/07-transition-model.md` | `discretize` | tổng P̂ của mỗi (s,a) đã thấy bằng 1 | Chưa làm |
+| 5 | Hồ Hữu An | `src/value_iteration.py`, test, `report/08-value-iteration.md` | `model` | đúng đáp án trên MDP nhỏ tính tay | Chưa làm |
+| 6 | Nguyễn Hoàng Đăng | `src/policy_iteration.py`, test, `report/09-policy-iteration.md` | `model`, `value_iteration` | cùng policy với VI trên MDP nhỏ | Chưa làm |
+| 7 | Phạm Hải Đăng | `src/evaluate.py`, `src/main.py`, test, `results/`, `report/10-evaluation-analysis.md` | tất cả module trên | `python src/main.py` chạy hết và ghi `results/` | Chưa làm |
+
+## Sau lượt 7
+Các thí nghiệm cần đủ mọi module nên phần số liệu được bổ sung sau:
+
+| Người | Bổ sung | Lấy từ |
+| --- | --- | --- |
+| Nguyễn Thanh Bình | kết quả 5/10/15 bins vào `06-mdp-discretization.md` | `results/` |
+| Huỳnh Công Xuân Bảo | kết quả 100/500/1.000/10.000 episodes vào `07-transition-model.md` | `results/` |
+
+Cuối cùng Nguyễn Quốc An gộp các file trong `report/` theo thứ tự số và kiểm tra lại toàn bộ.
+
+## Điều kiện bàn giao (mọi lượt)
+1. Test của phần mình chạy đạt.
+2. File báo cáo của phần mình đã trả lời đủ câu hỏi được giao.
+3. Đã commit, chỉ gồm file của phần mình.
+4. Đã nhắn người lượt sau.
+
+## Rủi ro
+- Một lượt trễ thì các lượt sau phải chờ. Riêng lượt 2 và 3 không phụ thuộc code lượt trước nên có thể làm song song nếu gấp.
+- Module làm sai hàm trong [02-design.md](02-design.md) thì lượt sau không ghép được.
