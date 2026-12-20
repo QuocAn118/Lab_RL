@@ -1,7 +1,7 @@
 # Lab 1 — 03. Plan
 
 ## Thứ tự làm việc
-Làm theo lượt: người trước bàn giao xong thì người sau mới bắt đầu.
+Làm theo lượt: người trước bàn giao xong thì người sau mới bắt đầu. Riêng lượt 2 và 3 làm song song ngay sau lượt 1; lượt 4 chỉ chờ lượt 3, không chờ lượt 2. Lượt 2 phải xong trước lượt 7.
 
 | Lượt | Người | Phải nộp | Nhận từ lượt trước | Cách kiểm chứng | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
@@ -36,5 +36,6 @@ Cuối cùng Nguyễn Quốc An gộp các file trong `report/` theo thứ tự 
 Quy trình git xem [00-README.md](00-README.md).
 
 ## Rủi ro
-- Một lượt trễ thì các lượt sau phải chờ. Riêng lượt 2 và 3 không phụ thuộc code lượt trước nên có thể làm song song nếu gấp.
+- Một lượt trễ thì các lượt cần code của nó phải chờ. Lượt 2 trễ thì chỉ ảnh hưởng lượt 7.
+- Lượt 2 và 3 cùng sửa `11-ai-usage.md` nên khi gộp có thể xung đột; giữ lại dòng của cả hai người.
 - Module làm sai hàm trong [02-design.md](02-design.md) thì lượt sau không ghép được.

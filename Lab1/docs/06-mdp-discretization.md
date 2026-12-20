@@ -1,6 +1,6 @@
 # 06. Hướng dẫn: MDP và rời rạc hóa — Nguyễn Thanh Bình
 
-**Lượt 3.** Bắt đầu khi An báo đã gộp lượt 2. Quy trình git và quy định chung: [00-README.md](00-README.md).
+**Lượt 3.** Bắt đầu khi An báo đã gộp lượt 1, làm song song với lượt 2. Quy trình git và quy định chung: [00-README.md](00-README.md).
 
 ## Việc cần làm
 Mô hình hóa CartPole dưới dạng MDP (mục 4a) và viết hàm rời rạc hóa state (mục 4b).

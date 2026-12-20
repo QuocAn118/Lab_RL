@@ -1,6 +1,6 @@
 # 07. Hướng dẫn: Model từ samples — Huỳnh Công Xuân Bảo
 
-**Lượt 4.** Bắt đầu khi An báo đã gộp lượt 3. Cần `discretize` của Thanh Bình. Quy định chung: [00-README.md](00-README.md).
+**Lượt 4.** Bắt đầu khi An báo đã gộp lượt 3, không cần chờ lượt 2. Cần `discretize` của Thanh Bình. Quy định chung: [00-README.md](00-README.md).
 
 ## Việc cần làm
 Thu transitions bằng random agent, ước lượng P̂(s'|s,a) = count(s,a,s') / count(s,a) và R̂(s,a) (mục 4c).
