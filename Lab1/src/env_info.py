@@ -35,7 +35,7 @@ def get_env_info(name):
             "action_type": "rời rạc" if isinstance(act_space, gym.spaces.Discrete) else "liên tục",
             "reward_per_step": float(reward),
             "terminated_when": _termination(env),
-            "max_episode_steps": env.spec.max_episode_steps,
+            "max_episode_steps": env.spec.max_episode_steps,  # mặc định của Gymnasium, đủ số bước này thì truncated
         }
     finally:
         env.close()
