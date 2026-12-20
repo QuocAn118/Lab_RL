@@ -18,7 +18,7 @@ Lab1/
   tests/                 # test_<module>.py
   results/               # results.json, biểu đồ
   docs/                  # 00-README, 01-define, 02-design, 03-plan,
-                         # 05..10: hướng dẫn từng thành viên, 11-ai-usage
+                         # 04..10: hướng dẫn từng thành viên, 11-ai-usage
   report/                # 04..10: mỗi thành viên một file báo cáo
 ```
 
