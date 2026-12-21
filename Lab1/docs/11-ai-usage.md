@@ -6,7 +6,7 @@ Ai dùng AI thì tự điền dòng của mình. Không dùng thì ghi "Không d
 | --- | --- | --- | --- | --- |
 | Nguyễn Quốc An | Claude Code (Claude Sonnet 5.5, Claude Opus 5.5) | Tài liệu chung, hướng dẫn nhóm, phần môi trường (lượt 1) | Soạn `00`–`03`, các file hướng dẫn `04`–`10`; viết `env_info.py`, test và nháp báo cáo `04-environment.md` | Đưa yêu cầu, quyết định phạm vi, cấu trúc, phân công, quy trình; duyệt |
 | Nguyễn Thị Vân Anh | | | | |
-| Nguyễn Thanh Bình | | | | |
+| Nguyễn Thanh Bình | OpenAI Codex | Hỗ trợ phần lượt 3: MDP và rời rạc hóa CartPole | Đọc yêu cầu; viết `discretize.py`, test, báo cáo `06-mdp-discretization.md` và hàm vẽ từ kết quả lượt 7; chạy kiểm thử | Cung cấp yêu cầu và phạm vi lượt 3; cần tự đọc, kiểm tra và giải thích code/báo cáo trước khi nộp |
 | Huỳnh Công Xuân Bảo | | | | |
 | Hồ Hữu An | | | | |
 | Nguyễn Hoàng Đăng | | | | |
