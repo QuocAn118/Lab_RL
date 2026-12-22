@@ -5,7 +5,7 @@ Ai dùng AI thì tự điền dòng của mình. Không dùng thì ghi "Không d
 | Người | Công cụ | Mục đích | AI hỗ trợ | Phần mình làm |
 | --- | --- | --- | --- | --- |
 | Nguyễn Quốc An | Claude Code (Claude Sonnet 5.5, Claude Opus 5.5) | Tài liệu chung, hướng dẫn nhóm, phần môi trường (lượt 1) | Soạn `00`–`03`, các file hướng dẫn `04`–`10`; viết `env_info.py`, test và nháp báo cáo `04-environment.md` | Đưa yêu cầu, quyết định phạm vi, cấu trúc, phân công, quy trình; duyệt |
-| Nguyễn Thị Vân Anh | | | | |
+| Nguyễn Thị Vân Anh | Claude Code (Claude Sonnet 5.5)|Hỗ trợ phân tích yêu cầu, triển khai Random Agent và kiểm thử (Lượt 2) | Giải thích khái niệm, gợi ý cấu trúc file, chức năng các hàm của `src/random_agent.py`, `tests/test_random_agent.py`, `report/05-random-agent.md` | Chạy code và 5 test, kiểm tra kết quả, đối chiếu biểu đồ và hoàn thành báo cáo |
 | Nguyễn Thanh Bình | | | | |
 | Huỳnh Công Xuân Bảo | | | | |
 | Hồ Hữu An | | | | |
