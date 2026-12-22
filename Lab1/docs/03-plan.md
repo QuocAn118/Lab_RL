@@ -7,8 +7,8 @@ Làm theo lượt: người trước bàn giao xong thì người sau mới bắ
 | --- | --- | --- | --- | --- | --- |
 | 0 | Nguyễn Quốc An | tài liệu chung, hướng dẫn cho 6 bạn | — | cả nhóm đọc được và biết việc của mình | Xong |
 | 1 | Nguyễn Quốc An | `pytest.ini`, `src/env_info.py`, `tests/test_env_info.py`, `report/04-environment.md` | — | test đúng số chiều observation và số action của hai môi trường | Xong |
-| 2 | Nguyễn Thị Vân Anh | `src/random_agent.py`, test, biểu đồ 1, `report/05-random-agent.md` | cấu trúc thư mục và cách chạy test | chạy ≥ 100 episodes trên hai môi trường, có biểu đồ | Chưa làm |
-| 3 | Nguyễn Thanh Bình | `src/discretize.py`, test, `report/06-mdp-discretization.md` | — | test giá trị giữa khoảng, ngoài khoảng, `bins` không hợp lệ | Chưa làm |
+| 2 | Nguyễn Thị Vân Anh | `src/random_agent.py`, test, biểu đồ 1, `report/05-random-agent.md` | cấu trúc thư mục và cách chạy test | chạy ≥ 100 episodes trên hai môi trường, có biểu đồ | Xong |
+| 3 | Nguyễn Thanh Bình | `src/discretize.py`, test, `report/06-mdp-discretization.md` | — | test giá trị giữa khoảng, ngoài khoảng, `bins` không hợp lệ | Xong |
 | 4 | Huỳnh Công Xuân Bảo | `src/model.py`, test, `report/07-transition-model.md` | `discretize` | tổng P̂ của mỗi (s,a) đã thấy bằng 1 | Chưa làm |
 | 5 | Hồ Hữu An | `src/value_iteration.py`, test, biểu đồ 4, `report/08-value-iteration.md` | `model` | đúng đáp án trên MDP nhỏ tính tay | Chưa làm |
 | 6 | Nguyễn Hoàng Đăng | `src/policy_iteration.py`, test, biểu đồ 5, `report/09-policy-iteration.md` | `model`, `value_iteration` | cùng policy với VI trên MDP nhỏ | Chưa làm |

@@ -1,4 +1,4 @@
-# 05. Hướng dẫn: Random Agent — Nguyễn Thị Vân Anh
+# 05. Random Agent — Nguyễn Thị Vân Anh
 
 ## Cách làm
 Ở mỗi bước, Agent chọn hành động ngẫu nhiên từ `action_space`. Agent không sử dụng state để quyết định và không học từ dữ liệu đã thu được<br>
@@ -6,8 +6,8 @@
 |:--|:--|:--|:--|
 |`CartPole-v1`| 0: đẩy trái <br> 1: đẩy phải| +1 mỗi bước| cột nghiêng quá ±12°, xe vượt ±2,4 m, hoặc đủ 500 bước|
 |`MountainCar-v0`| 0: đẩy trái <br> 1: không đẩy <br> 2: đẩy phải| -1 mỗi bước | xe đến đích hoặc đủ 200 bước |
----
-## Cài đặt 
+
+### Cài đặt
 Module `random_agent.py` gồm hai hàm:<br>
 - `run_random(name, episodes=100, seed=0)`
     - Trả về mảng Numpy độ dài `episode`, mỗi phần tử là tổng reward của một episode. Episode kết thúc khi `terminated` hoặc `truncated`. `episodes < 1` thì báo `ValueError`
@@ -19,7 +19,7 @@ Module `random_agent.py` gồm hai hàm:<br>
 
 Chạy trong thư mục `Lab1/`:
 
-```python
+```bash
 python src/random_agent.py
 python -m pytest tests/test_random_agent.py
 ```
@@ -33,8 +33,8 @@ Lệnh đầu in số liệu và ghi `results/random_learning_curve.png`
 **100 episodes (seed = 0)** 
 | Môi trường | Reward trung bình | Thấp nhất | Cao nhất | 
 |:--|:--:|:--:|:--:|
-|`CartPole-v1` | 21.61 | 10 | 72|
-|`MountainCar-v0` | -200.00 | -200 | -200 | 
+|`CartPole-v1` | 21,61 | 10 | 72|
+|`MountainCar-v0` | -200,00 | -200 | -200 | 
 
 **Biểu đồ 1:** Learning curve của random agent<br>
 ![Learning curve của random agent](../results/random_learning_curve.png)
@@ -44,15 +44,15 @@ Lệnh đầu in số liệu và ghi `results/random_learning_curve.png`
 ### Kiểm tra với 5 seed - mỗi seed 100 episodes
 | Seed | CartPole-v1 | MountainCar-v0 | 
 |:--|:--:|:--:|
-| 0 | 21.61 | -200.0|
-| 1 | 20.67 | -200.0|
-| 2 | 22.59 | -200.0|
-| 3 | 22.22 | -200.0|
-| 4 | 21.23 | -200.0|
+| 0 | 21,61 | -200,0|
+| 1 | 20,67 | -200,0|
+| 2 | 22,59 | -200,0|
+| 3 | 22,22 | -200,0|
+| 4 | 21,23 | -200,0|
 | Trung bình ± độ lệch chuẩn| 21,66 ± 0,68 | -200,00 ± 0,00| 
 
 Độ lệch chuẩn (`ddof = 0`) được tính trên năm giá trị reward trung bình. Kết quả CartPole giữa các seed chênh lệch nhỏ, nên nhận xét ở seed 0 không phải do riêng seed này. Có thể chạy lại trong `Lab1/`:
-```python
+```bash
 python -c "import sys; sys.path.insert(0,'src'); from random_agent import run_random; [print(e, s, run_random(e, seed=s).mean()) for e in ['CartPole-v1','MountainCar-v0'] for s in range(5)]"
 ```
 
