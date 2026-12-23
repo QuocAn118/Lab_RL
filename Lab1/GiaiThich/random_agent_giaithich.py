@@ -22,7 +22,7 @@ def run_random(name, episodes=100, seed=0):
         while not done:
             action = env.action_space.sample()
             #trả về observataion,reward,terminated,truncated,info
-            _, reward, terminated, truncated, _ = env.step(action)
+            observation, reward, terminated, truncated, info = env.step(action)
             rewards[i] += reward
             done = terminated or truncated
     env.close()
