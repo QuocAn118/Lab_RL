@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from flask import json
+import json
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
