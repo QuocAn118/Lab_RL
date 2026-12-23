@@ -8,6 +8,6 @@ Ai dùng AI thì tự điền dòng của mình. Không dùng thì ghi "Không d
 | Nguyễn Thị Vân Anh | Claude Code (Claude Sonnet 5.5)|Hỗ trợ phân tích yêu cầu, triển khai Random Agent và kiểm thử (Lượt 2) | Giải thích khái niệm, gợi ý cấu trúc file, chức năng các hàm của `src/random_agent.py`, `tests/test_random_agent.py`, `report/05-random-agent.md` | Chạy code và 5 test, kiểm tra kết quả, đối chiếu biểu đồ và hoàn thành báo cáo |
 | Nguyễn Thanh Bình | OpenAI Codex | Hỗ trợ phần lượt 3: MDP và rời rạc hóa CartPole | Đọc yêu cầu; viết `discretize.py`, test, báo cáo `06-mdp-discretization.md` và hàm vẽ từ kết quả lượt 7; chạy kiểm thử | Cung cấp yêu cầu và phạm vi lượt 3; cần tự đọc, kiểm tra và giải thích code/báo cáo trước khi nộp |
 | Huỳnh Công Xuân Bảo | OpenAI Codex | Hỗ trợ triển khai Transition Model (lượt 4) | Hướng dẫn viết code, giải thích thuật toán, kiểm thử và soạn báo cáo | Triển khai code trên máy cá nhân, sửa lỗi, chạy kiểm thử và đối chiếu kết quả |
-| Hồ Hữu An | | | | |
+| Hồ Hữu An | Antigravity | Hỗ trợ triển khai Value Iteration, kiểm thử và báo cáo (lượt 5) | Hỗ trợ triển khai và kiểm thử, soạn báo cáo `report/08-value-iteration.md`, giải thích code và kết quả | Kiểm tra yêu cầu, chạy `python -m pytest` và `python src/value_iteration.py` xuất `results/vi_convergence.png`, rà soát báo cáo |
 | Nguyễn Hoàng Đăng | | | | |
 | Phạm Hải Đăng | | | | |
