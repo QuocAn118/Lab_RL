@@ -70,11 +70,12 @@ History -> learning curve, decay, safety -> results/ -> report/
 | `q_learning.plot_policy(Q, path)` | → file PNG |
 | `sarsa.train_sarsa(env, epsilons, alpha, gamma, seed)` | → Q, History |
 | `evaluate.evaluate(Q, env, episodes, seed)` | → dict `win`, `fall`, `timeout` (tỉ lệ 0..1), `mean_steps` |
+| `evaluate.run_one(algo, decay, seed, is_slippery=True)` | → dict `algo`, `decay`, `seed`, `Q`, `history`, `eval`; train rồi đánh giá một lần |
 | `evaluate.moving_average(x, window)` | → mảng |
 | `evaluate.plot_learning_curves(histories, path)` | dict tên thuật toán → list History (mỗi seed một phần tử) → file PNG |
-| `decay_experiment.run_decay(decays, seeds)` | → dict (thuật toán, decay) → list kết quả từng seed |
+| `decay_experiment.run_decay(decays, seeds)` | → dict (thuật toán, decay) → list kết quả `run_one` của từng seed |
 | `decay_experiment.plot_decay(results, path)` | → file PNG |
-| `safety.fall_rates(history, last)` | → tỉ lệ rơi hố của toàn bộ quá trình train và của `last` episode cuối |
+| `safety.fall_rates(history, last)` | → dict `all` (cả quá trình train), `last` (`last` episode cuối) |
 | `safety.plot_safety(rates, path)` | → file PNG |
 
 Số episode train bằng độ dài mảng `epsilons`. Tham số không hợp lệ (số episode < 1, ε ngoài [0, 1], `alpha` ngoài (0, 1], `gamma` ngoài [0, 1]) thì báo `ValueError`.
@@ -107,4 +108,4 @@ Mỗi người viết hàm vẽ trong module của mình, ảnh lưu vào `resul
 | --- | --- | --- |
 | FrozenLake không phạt khi rơi hố, nên hai thuật toán có thể ngang nhau (chạy nháp: cùng khoảng 74%) | số liệu có thể không cho thấy SARSA an toàn hơn | báo đúng số đo; giải thích riêng phần lý thuyết và vì sao môi trường này không thể hiện rõ |
 | α cố định và băng trơn nên Q vẫn dao động quanh giá trị đúng | `delta` không về 0 | xem `delta` có giảm rồi đi ngang, và tỉ lệ thắng có ổn định không |
-| Tổng thời gian chạy hết thí nghiệm chưa đo | `main.py` có thể chạy lâu | đo thời gian một lần train ở lượt 3 rồi ước lượng |
+| 30 lần train, mỗi lần khoảng 1 phút (đo thử với SARSA) | chạy tuần tự mất hơn nửa tiếng | chạy song song các seed; `main.py` chỉ gọi `run_decay` một lần rồi dùng lại kết quả |

@@ -8,7 +8,7 @@ Cài đặt Q-learning và SARSA bằng Q-table, huấn luyện trên `FrozenLak
 3. [01-define.md](01-define.md): phạm vi, tiêu chí, ai làm phần nào
 4. [02-design.md](02-design.md): cấu trúc code, tên hàm, siêu tham số
 5. [03-plan.md](03-plan.md): thứ tự lượt và điều kiện bàn giao
-6. File hướng dẫn của mình (`04` đến `10`, An gửi sau)
+6. File hướng dẫn của mình (`04` đến `10`)
 
 ## Cài đặt và chạy
 Các lệnh chạy trong thư mục `Lab2/`.
