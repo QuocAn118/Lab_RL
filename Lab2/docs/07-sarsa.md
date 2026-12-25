@@ -15,8 +15,9 @@ Q(s,a) ← Q(s,a) + α [r + γ Q(s',a') − Q(s,a)]
 | `train_sarsa(env, epsilons, alpha, gamma, seed)` | môi trường, mảng ε của từng episode, α, γ, seed | `(Q, history)` |
 
 - `history` là dict 4 mảng dài bằng `epsilons`: `reward`, `fell`, `steps`, `delta`. Ý nghĩa xem mục Models trong [02-design.md](02-design.md).
+- Kích thước Q lấy từ `env.observation_space.n` và `env.action_space.n`, không ghi sẵn 16, để chạy được cả map 8x8.
 - Chọn a đầu tiên trước khi vào vòng lặp. Trong vòng lặp: đi bước a, chọn a' bằng `policy.epsilon_greedy`, cập nhật, rồi **đi đúng a' đó** ở bước sau. Chọn lại a' lần nữa là sai, vì không còn là SARSA.
-- `terminated` (rơi hố, tới đích): target chỉ là r. `truncated` (hết 100 bước): vẫn chọn a' và cộng γ·Q(s',a').
+- `terminated` (rơi hố, tới đích): target chỉ là r. `truncated` (hết số bước cho phép): vẫn chọn a' và cộng γ·Q(s',a').
 - Tạo một `np.random.default_rng(seed)` cho cả lần train; `env.reset(seed=seed)` chỉ ở episode đầu, các episode sau gọi `env.reset()`.
 - α ngoài (0, 1], γ ngoài [0, 1] hoặc `epsilons` rỗng thì báo `ValueError`.
 - Chạy `python src/sarsa.py` train một seed với cấu hình trong `config.py`, in Q-table và tỉ lệ thắng của 1.000 episode cuối. Một lần train mất khoảng 1 phút.

@@ -3,7 +3,7 @@
 **Lượt 6.** Bắt đầu khi An báo đã gộp lượt 5. Cần `evaluate` của Xuân Bảo. Quy trình git và quy định chung (gồm quy định comment): [00-README.md](00-README.md).
 
 ## Việc cần làm
-Train cả hai thuật toán với ba mức decay (nhanh, vừa, chậm), so sánh quá trình học và kết quả cuối.
+Train cả hai thuật toán với ba mức decay (nhanh, vừa, chậm), so sánh quá trình học và kết quả cuối. Chỉ dùng map 4x4.
 
 ## File phải nộp
 `src/decay_experiment.py`, `tests/test_decay_experiment.py`, `results/epsilon_decay.png`, `report/09-epsilon-decay.md`, dòng của mình trong `11-ai-usage.md`.
@@ -14,13 +14,13 @@ Train cả hai thuật toán với ba mức decay (nhanh, vừa, chậm), so sá
 | `run_decay(decays, seeds)` | các mức decay, các seed | dict `{(tên thuật toán, decay): list kết quả của evaluate.run_one}` |
 | `plot_decay(results, path)` | dict ở trên, đường dẫn PNG | file PNG |
 
-- Không viết lại vòng lặp train: gọi `evaluate.run_one` cho từng cặp (thuật toán, decay, seed).
-- Có 30 lần train, mỗi lần khoảng 1 phút. Chạy song song bằng `concurrent.futures.ProcessPoolExecutor` để khỏi chờ hơn nửa tiếng. Trên Windows, chỗ gọi `run_decay` phải nằm trong `if __name__ == "__main__":`.
+- Không viết lại vòng lặp train hay phần chạy song song: tạo danh sách (thuật toán, decay, seed), gọi `evaluate.run_many`, rồi gom kết quả theo khóa.
+- Có 30 lần train, mỗi lần khoảng 1 phút, `run_many` chạy chúng song song. Trên Windows, chỗ gọi `run_decay` phải nằm trong `if __name__ == "__main__":`.
 - Biểu đồ có hai khung, mỗi thuật toán một khung, dùng chung trục dọc. Mỗi khung có 3 đường tỉ lệ thắng (trung bình trượt, trung bình qua các seed) ứng với 3 mức decay. Dùng lại `evaluate.moving_average`.
 - Chạy `python src/decay_experiment.py` với `DECAYS` và `SEEDS`, in bảng kết quả và vẽ biểu đồ.
 
 ## Cần test
-Thay `evaluate.run_one` bằng hàm giả trả kết quả ngay thì test mới nhanh (tiến trình con không thấy hàm giả, nên khi chỉ có một việc thì gọi thẳng, không mở tiến trình): đủ khóa (thuật toán, decay), đủ seed, đúng thứ tự seed; `plot_decay` tạo được file PNG từ dữ liệu nhỏ tự đặt.
+Thay `evaluate.run_many` bằng hàm giả (dùng `monkeypatch` của pytest) để test không phải train: đủ khóa (thuật toán, decay), đủ seed, đúng thứ tự seed; `plot_decay` tạo được file PNG từ dữ liệu nhỏ tự đặt.
 
 ## Câu hỏi phải trả lời
 **Phân tích epsilon decay (Bài 2):**

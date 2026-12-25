@@ -1,6 +1,6 @@
 # Lab 2 — Q-learning và SARSA trên FrozenLake (đọc file này đầu tiên)
 
-Cài đặt Q-learning và SARSA bằng Q-table, huấn luyện trên `FrozenLake-v1` (4x4), rồi so sánh hai thuật toán.
+Cài đặt Q-learning và SARSA bằng Q-table, huấn luyện trên FrozenLake (map chính 4x4, map phụ 8x8), rồi so sánh hai thuật toán.
 
 ## Thứ tự đọc
 1. [Đề bài](../Đề_Lab2.md)
