@@ -19,10 +19,11 @@ Nguyễn Quốc An gộp các file trong `report/` theo thứ tự số, đối 
 
 ## Điều kiện bàn giao (mọi lượt)
 1. Test của phần mình chạy đạt.
-2. File báo cáo của phần mình đã trả lời đủ câu hỏi được giao.
-3. Đã commit trên nhánh của mình, chỉ gồm file của phần mình, và đã push.
-4. Đã nhắn Nguyễn Quốc An.
-5. An kiểm tra, gộp nhánh vào `main` và báo người lượt sau.
+2. Code đã có comment và docstring theo quy định trong [00-README.md](00-README.md).
+3. File báo cáo của phần mình đã trả lời đủ câu hỏi được giao.
+4. Đã commit trên nhánh của mình, chỉ gồm file của phần mình, và đã push.
+5. Đã nhắn Nguyễn Quốc An.
+6. An kiểm tra, gộp nhánh vào `main` và báo người lượt sau.
 
 Quy trình git xem [00-README.md](00-README.md).
 

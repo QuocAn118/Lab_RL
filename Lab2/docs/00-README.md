@@ -38,6 +38,14 @@ Mỗi người làm trên nhánh của mình, không làm thẳng trên `main`. 
 - Đặt đúng tên file, tên hàm, input và output như trong [02-design.md](02-design.md). Cần đổi thì báo An trước.
 - Lấy siêu tham số từ `src/config.py`, không tự gõ lại số trong module.
 - Mỗi module `src/<module>.py` có test `tests/test_<module>.py`, trừ `config.py` và `main.py`.
+- Comment bằng tiếng Việt, dễ hiểu, cho **mọi dòng có xử lý**: tính toán, điều kiện, vòng lặp, gọi môi trường, cập nhật Q. Comment nói dòng đó làm gì và vì sao, không chỉ đọc lại code. Dòng `import`, `return` đơn giản và dòng trống thì không cần. Ví dụ:
+  ```python
+  # Rơi hố hoặc tới đích thì không còn bước sau, nên target chỉ là reward
+  target = r if terminated else r + gamma * Q[s_next].max()
+  # Kéo Q(s,a) về phía target một đoạn bằng alpha
+  Q[s, a] += alpha * (target - Q[s, a])
+  ```
+- Mỗi hàm có docstring ghi rõ input, output.
 - Số liệu trong báo cáo phải lấy từ lần chạy thật; chưa đo thì ghi là chưa đo. Kết quả khác lý thuyết thì vẫn ghi đúng như đo được.
 - Hiểu phần mình nộp và giải thích được khi giảng viên hỏi.
 - Ai dùng AI thì tự điền dòng của mình trong `11-ai-usage.md`: công cụ, mục đích, AI hỗ trợ gì, mình làm gì.
