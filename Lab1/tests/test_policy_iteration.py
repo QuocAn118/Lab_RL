@@ -24,6 +24,7 @@ def two_state_model():
     )
 
 
+# Test 1: Đối chiếu policy và V của PI với VI và nghiệm tính tay (gamma=0.5)
 def test_two_state_mdp_matches_vi_and_hand_solution(two_state_model):
     tol = 1e-9
     vi_policy, vi_V, _ = value_iteration(two_state_model, gamma=0.5, tol=tol)
@@ -41,6 +42,7 @@ def test_two_state_mdp_matches_vi_and_hand_solution(two_state_model):
     assert pi_info["sec"] >= 0.0
 
 
+# Test 2: Kiểm tra vòng lặp có reward dương với gamma=0.99 cho giá trị lớn khớp VI
 def test_positive_loop_high_gamma(two_state_model):
     vi_policy, vi_V, _ = value_iteration(two_state_model, gamma=0.99, tol=1e-6)
     pi_policy, pi_V, _ = policy_iteration(two_state_model, gamma=0.99, tol=1e-6)
@@ -51,6 +53,7 @@ def test_positive_loop_high_gamma(two_state_model):
     assert pi_V[2] == 0.0
 
 
+# Test 3: State chưa quan sát giữ action 0, V=0; 2 hành động hòa nhau không lặp vô hạn
 def test_unvisited_states_and_tie_handling():
     # State 0: hai hành động cho kết quả giống hệt nhau (tie)
     # State 1: chưa từng được quan sát
@@ -70,6 +73,7 @@ def test_unvisited_states_and_tie_handling():
     assert info["iters"] == 1
 
 
+# Test 4: Kiểm tra dict info trả về đúng khóa, kiểu dữ liệu và giá trị hợp lệ
 def test_info_dict_format(two_state_model):
     _, _, info = policy_iteration(two_state_model, gamma=0.9, tol=1e-6)
 
@@ -79,6 +83,7 @@ def test_info_dict_format(two_state_model):
     assert isinstance(info["sec"], float) and info["sec"] >= 0.0
 
 
+# Test 5: Kiểm thử tích hợp trên model CartPole nhỏ (50 episodes, 3 bins) khớp VI
 def test_small_real_cartpole_model_matches_vi():
     model = build_model(collect_transitions(50, seed=0), bins=3)
     vi_policy, vi_V, _ = value_iteration(model, gamma=0.99, tol=1e-6)
@@ -91,12 +96,14 @@ def test_small_real_cartpole_model_matches_vi():
     np.testing.assert_array_equal(pi_policy[strict], vi_policy[strict])
 
 
+# Test 6: Kiểm tra báo ValueError khi gamma hoặc tol không hợp lệ
 @pytest.mark.parametrize("gamma,tol", [(-0.1, 1e-6), (1.0, 1e-6), (0.99, 0.0), (0.99, -1e-6)])
 def test_invalid_parameters(two_state_model, gamma, tol):
     with pytest.raises(ValueError):
         policy_iteration(two_state_model, gamma=gamma, tol=tol)
 
 
+# Test 7: Kiểm tra hàm plot_cost tạo được file ảnh PNG khác rỗng
 def test_plot_cost_creates_png(tmp_path):
     vi_info = {"iters": 1376, "sec": 1.05, "deltas": [1.0, 0.1]}
     pi_info = {"iters": 12, "eval_sweeps": 1500, "sec": 0.65}
