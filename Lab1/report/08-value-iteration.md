@@ -20,7 +20,7 @@ $$V^{(k+1)}(s) = \max_a \sum_{s'} \hat{P}(s' \mid s, a)\,[R(s, a) + \gamma V^{(k
 
 - **Kiểm thử:** `python -m pytest` trong thư mục `Lab1/` đạt **49/49 test** (gồm **2/2 test** trong `tests/test_value_iteration.py`).
 - **Chạy trên model thật** (`python src/value_iteration.py` với `bins = 10`, `episodes = 10.000`, `seed = 0`, `gamma = 0.99`, `tol = 1e-6`):
-  - Số vòng lặp hội tụ (`iters`): **1376** (khớp với ước lượng lý thuyết $0.99^{1376} \approx 9.96 \times 10^{-7} < 10^{-6}$).
+  - Số vòng lặp hội tụ (`iters`): **1376** (khớp với ước lượng lý thuyết $0.99^{1375} \approx 9.96 \times 10^{-7} < 10^{-6}$).
   - Thời gian chạy (`sec`): **1.0574 s**.
   - Giá trị trạng thái lớn nhất (`V_max`): **100.00** (bằng $\frac{1}{1 - 0.99} = 100$ khi xuất hiện vòng lặp sống nhận reward `+1` liên tục trong model ước lượng).
 
