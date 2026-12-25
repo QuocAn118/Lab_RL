@@ -5,7 +5,7 @@ Làm theo lượt: người trước bàn giao xong thì người sau mới bắ
 
 | Lượt | Người | Phải nộp | Nhận từ lượt trước | Cách kiểm chứng | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Nguyễn Quốc An | tài liệu chung, hướng dẫn cho 6 bạn | — | cả nhóm đọc được và biết việc của mình | Đang làm |
+| 0 | Nguyễn Quốc An | tài liệu chung, hướng dẫn cho 6 bạn | — | cả nhóm đọc được và biết việc của mình | Xong |
 | 1 | Hồ Hữu An | `pytest.ini`, `src/config.py`, `src/env_info.py`, test, `report/04-environment.md` | — | test đúng 16 state, 4 action, giới hạn 100 bước | Chưa làm |
 | 2 | Nguyễn Thanh Bình | `src/policy.py`, test, biểu đồ 1, `report/05-epsilon-greedy.md` | `config` | ε = 0 luôn chọn Q lớn nhất, ε = 1 chọn đều các action, Q bằng nhau thì chọn ngẫu nhiên | Chưa làm |
 | 3 | Nguyễn Quốc An | `src/q_learning.py`, test, biểu đồ 2 và 3, `report/06-q-learning.md` | `env_info`, `policy` | một bước cập nhật đúng số tính tay; không trơn thì tới đích trong 6 bước | Chưa làm |
