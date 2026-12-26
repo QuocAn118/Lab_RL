@@ -103,11 +103,25 @@ def test_invalid_parameters(two_state_model, gamma, tol):
         policy_iteration(two_state_model, gamma=gamma, tol=tol)
 
 
-# Test 7: Kiểm tra hàm plot_cost tạo được file ảnh PNG khác rỗng
+# Test 7: Kiểm tra hàm plot_cost tạo được file ảnh PNG khác rỗng (đo 1 lần)
 def test_plot_cost_creates_png(tmp_path):
     vi_info = {"iters": 1376, "sec": 1.05, "deltas": [1.0, 0.1]}
     pi_info = {"iters": 12, "eval_sweeps": 1500, "sec": 0.65}
     out = tmp_path / "vi_vs_pi_cost.png"
+
+    plot_cost(vi_info, pi_info, out)
+
+    assert out.is_file()
+    assert out.stat().st_size > 0
+
+
+# Test 8: Kiểm tra plot_cost hỗ trợ vẽ trung vị + min-max + điểm đo khi truyền danh sách secs
+def test_plot_cost_with_repeated_runs_creates_png(tmp_path):
+    vi_secs = [0.31, 0.32, 0.33, 0.34, 0.32, 0.33, 0.35, 0.31]
+    pi_secs = [0.22, 0.23, 0.24, 0.22, 0.25, 0.23, 0.22, 0.24]
+    vi_info = {"iters": 1376, "sec": 0.325, "secs": vi_secs, "deltas": [1.0, 0.1]}
+    pi_info = {"iters": 9, "eval_sweeps": 9061, "sec": 0.23, "secs": pi_secs}
+    out = tmp_path / "vi_vs_pi_cost_multi.png"
 
     plot_cost(vi_info, pi_info, out)
 
