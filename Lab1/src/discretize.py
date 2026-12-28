@@ -55,7 +55,7 @@ def plot_reward_by_bins(results, path):
         ax.set(xticks=sorted({row["bins"] for row in results["grid"]}), xlabel="Bins per state dimension",
                ylabel="Evaluation return (reward / episode)", title="CartPole: mean return +/- std across seeds")
         ax.grid(True, alpha=0.3)
-        ax.legend(title="Data collection")
+        ax.legend(title="Data collection", loc="upper left", bbox_to_anchor=(1.02, 1))  # Không che thanh sai số.
         fig.tight_layout()
         output = Path(path)
         output.parent.mkdir(parents=True, exist_ok=True)
