@@ -7,16 +7,9 @@ import numpy as np
 from env_info import ENV_NAMES, get_env_info
 from evaluate import evaluate, plot_rewards
 from model import build_model, collect_transitions
-from random_agent import plot_learning_curve, run_random
-from value_iteration import plot_convergence, value_iteration
-
-# policy_iteration là phần của lượt 6, có thể chưa được gộp vào
-try:
-    import policy_iteration
-except ModuleNotFoundError as error:
-    if error.name != "policy_iteration":
-        raise
-    policy_iteration = None
+from policy_iteration import policy_iteration
+from random_agent import run_random
+from value_iteration import value_iteration
 
 SEEDS = [0, 1, 2, 3, 4]
 BINS_LIST = [5, 10, 15]
@@ -59,8 +52,7 @@ def remove_deltas(info):
 def run_random_experiment():
     """Chạy Random Agent. Trả về (dict thống kê, reward CartPole của 5 seed)."""
     stats = {}
-    curves = {}
-    cartpole_rewards = []
+    cartpole_rewards = None
 
     for name in ENV_NAMES:
         all_rewards = []
@@ -68,14 +60,37 @@ def run_random_experiment():
             rewards = run_random(name, episodes=100, seed=seed)
             all_rewards.append(rewards)
 
-        stats[name] = summarize(np.concatenate(all_rewards))
-        curves[name] = all_rewards[0]  # learning curve vẽ cho seed 0
+        # Gộp reward của 5 seed thành một mảng để tính thống kê
+        joined = np.concatenate(all_rewards)
+        stats[name] = summarize(joined)
 
         if name == "CartPole-v1":
-            cartpole_rewards = np.concatenate(all_rewards)
+            cartpole_rewards = joined
 
-    plot_learning_curve(curves, RESULTS_DIR / "random_learning_curve.png")
     return stats, cartpole_rewards
+
+
+def run_configuration(transitions, bins, episodes, seed):
+    """Dựng model, giải bằng VI rồi đánh giá một cấu hình.
+
+    Output: (model, reward, info của VI, một dòng của bảng grid).
+    """
+    model = build_model(transitions, bins)
+    policy, V, info = value_iteration(model, gamma=GAMMA, tol=TOL)
+    rewards = evaluate(policy, bins=bins, episodes=100)
+
+    row = {
+        "bins": bins,
+        "episodes": episodes,
+        "seed": seed,
+        "transitions": int(len(transitions["action"])),
+        "sa_visited_pct": float(model.visited.mean() * 100),
+        "iters": int(info["iters"]),
+        "sec": float(info["sec"]),
+        "reward_mean": float(rewards.mean()),
+        "reward_std": float(rewards.std()),
+    }
+    return model, rewards, info, row
 
 
 def main():
@@ -102,55 +117,34 @@ def main():
 
             for bins in BINS_LIST:
                 print(f"seed={seed} episodes={episodes} bins={bins}", flush=True)
+                model, rewards, info, row = run_configuration(transitions, bins, episodes, seed)
+                grid.append(row)
 
-                model = build_model(transitions, bins)
-                policy, V, info = value_iteration(model, gamma=GAMMA, tol=TOL)
-                rewards = evaluate(policy, bins=bins, episodes=100)
-
-                grid.append({
-                    "bins": bins,
-                    "episodes": episodes,
-                    "seed": seed,
-                    "transitions": int(len(transitions["action"])),
-                    "sa_visited_pct": float(model.visited.mean() * 100),
-                    "iters": int(info["iters"]),
-                    "sec": float(info["sec"]),
-                    "reward_mean": float(rewards.mean()),
-                    "reward_std": float(rewards.std()),
-                })
-
-                # So sánh VI với PI ở đúng một cấu hình
+                # So sánh VI với PI ở đúng một cấu hình, dùng chung model
                 if bins == COMPARE_BINS and episodes == COMPARE_EPISODES:
                     vi_rewards.append(rewards)
                     vi_infos.append(remove_deltas(info))
 
-                    if seed == SEEDS[0]:
-                        plot_convergence(info, RESULTS_DIR / "vi_convergence.png", tol=TOL)
+                    pi_policy, pi_V, pi_info = policy_iteration(model, gamma=GAMMA, tol=TOL)
+                    pi_rewards.append(evaluate(pi_policy, bins=bins, episodes=100))
+                    pi_infos.append(pi_info)
 
-                    if policy_iteration is not None:
-                        pi_policy, pi_V, pi_info = policy_iteration.policy_iteration(
-                            model, gamma=GAMMA, tol=TOL)
-                        pi_rewards.append(evaluate(pi_policy, bins=bins, episodes=100))
-                        pi_infos.append(remove_deltas(pi_info))
-
-    plot_data = {"Random": random_rewards, "VI": np.concatenate(vi_rewards)}
-    compare = {
-        "info": {"vi": vi_infos, "pi": pi_infos},
-        "vi_rewards": [r.tolist() for r in vi_rewards],
-        "pi_rewards": [r.tolist() for r in pi_rewards],
+    plot_data = {
+        "Random": random_rewards,
+        "VI": np.concatenate(vi_rewards),
+        "PI": np.concatenate(pi_rewards),
     }
-    if policy_iteration is None:
-        print("CHƯA có policy_iteration.py: bỏ qua phần so sánh PI.")
-    else:
-        plot_data["PI"] = np.concatenate(pi_rewards)
-
     plot_rewards(plot_data, RESULTS_DIR / "reward_comparison.png")
 
     results = {
         "env_info": env_info,
         "random": random_stats,
         "grid": grid,
-        "compare": compare,
+        "compare": {
+            "info": {"vi": vi_infos, "pi": pi_infos},
+            "vi_rewards": [rewards.tolist() for rewards in vi_rewards],
+            "pi_rewards": [rewards.tolist() for rewards in pi_rewards],
+        },
     }
     with open(RESULTS_DIR / "results.json", "w", encoding="utf-8") as stream:
         json.dump(results, stream, ensure_ascii=False, indent=2)
