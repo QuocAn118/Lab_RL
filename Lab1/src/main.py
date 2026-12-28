@@ -1,5 +1,6 @@
 """Chạy toàn bộ thí nghiệm của Lab 1 và ghi kết quả vào results/."""
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -94,6 +95,7 @@ def run_configuration(transitions, bins, episodes, seed):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     env_info = {}
