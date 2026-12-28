@@ -1,9 +1,9 @@
-"""Kiểm chứng rời rạc hóa, thứ tự chỉ số và biểu đồ từ dữ liệu mẫu."""
+"""Kiểm tra rời rạc hóa, biểu đồ và entry point bằng dữ liệu tự tạo."""
 
 import json
+import runpy
+from itertools import product
 from pathlib import Path
-import subprocess
-import sys
 
 import matplotlib
 
@@ -13,6 +13,7 @@ from matplotlib.axes import Axes
 import numpy as np
 import pytest
 
+import discretize as module
 from discretize import discretize, plot_reward_by_bins
 
 
@@ -26,14 +27,8 @@ def test_default_bins():
 
 
 def test_bounds_and_outside_are_clipped():
-    observations = [
-        [-2.4, -3, -0.21, -3.5],
-        [2.4, 3, 0.21, 3.5],
-        [-100, -100, -100, -100],
-        [100, 100, 100, 100],
-        [100, -100, 100, -100],
-        [-np.inf, np.inf, -np.inf, np.inf],
-    ]
+    observations = [[-2.4, -3, -0.21, -3.5], [2.4, 3, 0.21, 3.5],
+                    [-100] * 4, [100] * 4, [100, -100, 100, -100], [-np.inf, np.inf, -np.inf, np.inf]]
     np.testing.assert_array_equal(discretize(observations, bins=2), [0, 15, 0, 15, 10, 5])
 
 
@@ -44,29 +39,19 @@ def test_internal_boundary_belongs_to_right_bin():
 
 
 def test_all_bin_centres_have_expected_order():
-    # Mỗi chiều lần lượt duyệt 2 tâm bin; theta_dot phải đổi nhanh nhất.
-    observations = np.array([
-        [x, velocity, theta, angular_velocity]
-        for x in [-1.2, 1.2]
-        for velocity in [-1.5, 1.5]
-        for theta in [-0.105, 0.105]
-        for angular_velocity in [-1.75, 1.75]
-    ])
+    observations = np.array(list(product([-1.2, 1.2], [-1.5, 1.5], [-0.105, 0.105], [-1.75, 1.75])))
     actual = discretize(observations, bins=2)
-    np.testing.assert_array_equal(actual, np.arange(16))
-    assert actual.shape == (16,)
-    assert actual.dtype == np.int64
+    np.testing.assert_array_equal(actual, np.arange(16))  # Chiều theta_dot đổi nhanh nhất.
+    assert actual.shape == (16,) and actual.dtype == np.int64
 
 
 def test_single_bin_and_numpy_integer():
-    observations = [[-100, 100, 0, 3], [4, 2, -5, 8]]
-    np.testing.assert_array_equal(discretize(observations, np.int64(1)), [0, 0])
+    np.testing.assert_array_equal(discretize([[-100, 100, 0, 3], [4, 2, -5, 8]], np.int64(1)), [0, 0])
 
 
 def test_empty_batch():
     actual = discretize(np.empty((0, 4)))
-    assert actual.shape == (0,)
-    assert actual.dtype == np.int64
+    assert actual.shape == (0,) and actual.dtype == np.int64
 
 
 @pytest.mark.parametrize("bins", [0, -1, -10, 1.5, 10.0, True, np.bool_(False), "10", None, 100000])
@@ -83,14 +68,10 @@ def test_invalid_observations(obs):
 
 @pytest.fixture
 def sample_results():
-    # Dữ liệu tự tạo chỉ dùng cho test, không phải số liệu thí nghiệm.
-    return {"grid": [
-        {"bins": bins, "episodes": episodes, "seed": seed,
-         "reward_mean": bins + episodes / 100 + 2 * seed, "reward_std": 999}
-        for episodes in [500, 100]
-        for bins in [15, 5, 10]
-        for seed in range(5)
-    ]}
+    # Dữ liệu mẫu chỉ cho test, không dùng làm kết quả thực nghiệm.
+    return {"grid": [{"bins": b, "episodes": ep, "seed": seed,
+                      "reward_mean": b + ep / 100 + 2 * seed, "reward_std": 999}
+                     for ep in [500, 100] for b in [15, 5, 10] for seed in range(5)]}
 
 
 def test_plot_aggregates_seed_means_and_saves_png(sample_results, tmp_path, monkeypatch):
@@ -102,20 +83,17 @@ def test_plot_aggregates_seed_means_and_saves_png(sample_results, tmp_path, monk
         return original(self, x, y, *args, **kwargs)
 
     monkeypatch.setattr(Axes, "errorbar", capture)
-    existing_figures = plt.get_fignums()
+    existing = plt.get_fignums()
     output = tmp_path / "nested" / "reward_by_bins.png"
     plot_reward_by_bins(sample_results, output)
-
     assert output.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
     assert len(captured) == 2
-    np.testing.assert_array_equal(captured[0][0], [5, 10, 15])
-    np.testing.assert_allclose(captured[0][1], [10, 15, 20])
-    np.testing.assert_allclose(captured[1][1], [14, 19, 24])
-    np.testing.assert_allclose(captured[0][2], np.sqrt(8))
-    np.testing.assert_allclose(captured[1][2], np.sqrt(8))
-    assert captured[0][3] == "100 sample episodes"
-    assert captured[1][3] == "500 sample episodes"
-    assert plt.get_fignums() == existing_figures
+    for (x, y, std, label), means, episodes in zip(captured, [[10, 15, 20], [14, 19, 24]], [100, 500]):
+        np.testing.assert_array_equal(x, [5, 10, 15])
+        np.testing.assert_allclose(y, means)
+        np.testing.assert_allclose(std, np.sqrt(8))  # Std giữa seed, không dùng reward_std=999.
+        assert label == f"{episodes:,} sample episodes"
+    assert plt.get_fignums() == existing
 
 
 def test_plot_rejects_empty_results(tmp_path):
@@ -123,25 +101,25 @@ def test_plot_rejects_empty_results(tmp_path):
         plot_reward_by_bins({"grid": []}, tmp_path / "empty.png")
 
 
-def test_plot_command_from_another_directory(sample_results, tmp_path):
-    source = tmp_path / "results.json"
+@pytest.fixture
+def script(tmp_path, monkeypatch):
+    """Sao chép script vào Lab1 giả để kiểm tra đường dẫn mặc định mà không chạm dữ liệu thật."""
+    path = tmp_path / "src/discretize.py"
+    path.parent.mkdir()
+    path.write_bytes(Path(module.__file__).read_bytes())
+    monkeypatch.chdir(tmp_path.parent)
+    return path
+
+
+def test_plot_command_from_another_directory(sample_results, tmp_path, script):
+    source = tmp_path / "results/results.json"
+    source.parent.mkdir()
     source.write_text(json.dumps(sample_results), encoding="utf-8")
-    output = tmp_path / "reward_by_bins.png"
-    script = Path(__file__).resolve().parents[1] / "src" / "discretize.py"
-    completed = subprocess.run(
-        [sys.executable, str(script), "--results", str(source), "--output", str(output)],
-        cwd=tmp_path, capture_output=True, text=True, check=True,
-    )
-    assert "Saved" in completed.stdout
-    assert output.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    runpy.run_path(str(script), run_name="__main__")  # Chạy CLI thật mà không mở tiến trình con.
+    assert (tmp_path / "results/reward_by_bins.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 
 
-def test_plot_command_missing_results(tmp_path):
-    script = Path(__file__).resolve().parents[1] / "src" / "discretize.py"
-    completed = subprocess.run(
-        [sys.executable, str(script), "--results", str(tmp_path / "missing.json")],
-        cwd=tmp_path, capture_output=True, text=True,
-    )
-    assert completed.returncode == 1
-    assert "waiting for turn 7" in completed.stderr
-    assert not (tmp_path / "reward_by_bins.png").exists()
+def test_plot_command_missing_results(tmp_path, script):
+    with pytest.raises(SystemExit, match="waiting for turn 7"):
+        runpy.run_path(str(script), run_name="__main__")
+    assert not (tmp_path / "results/reward_by_bins.png").exists()

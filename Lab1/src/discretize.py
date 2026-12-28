@@ -1,78 +1,59 @@
-"""Rời rạc hóa CartPole và vẽ reward theo số bins (mục 4a, 4b)."""
+"""Rời rạc hóa CartPole và vẽ reward theo số bins."""
 
 from numbers import Integral
 from pathlib import Path
 
 import numpy as np
 
-
-# Thứ tự: vị trí xe, vận tốc xe, góc cột (rad), vận tốc góc (rad/s).
+# Thứ tự: vị trí xe, vận tốc xe, góc cột, vận tốc góc.
 OBS_LOW = np.array([-2.4, -3.0, -0.21, -3.5])
 OBS_HIGH = np.array([2.4, 3.0, 0.21, 3.5])
 
 
 def discretize(obs, bins=10):
-    """Đổi observation (N, 4) thành mảng int64 (N,) trong [0, bins**4).
-
-    Mỗi chiều được chia đều thành ``bins`` khoảng. Biên trong thuộc bin
-    bên phải; giá trị ngoài khoảng (kể cả +/-inf) dồn vào bin biên.
-    Ghép chỉ số theo thứ tự (x, x_dot, theta, theta_dot), chiều cuối thay
-    đổi nhanh nhất. Không tự gán state thất bại: module model xử lý
-    ``terminated`` và dùng chỉ số ``bins**4`` riêng.
+    """Input: obs (N,4), bins nguyên dương. Output: int64 (N,) trong [0, bins**4).
+    Biên trong thuộc bin phải; ngoài khoảng dồn về biên. Model tự gán state thất bại.
     """
-    if isinstance(bins, (bool, np.bool_)) or not isinstance(bins, Integral):
+    if isinstance(bins, (bool, np.bool_)) or not isinstance(bins, Integral) or bins < 1:
         raise ValueError("bins must be a positive integer")
     bins = int(bins)
-    if bins < 1 or bins**4 - 1 > np.iinfo(np.int64).max:
-        raise ValueError("bins must be positive and state indices must fit int64")
-
+    if bins**4 - 1 > np.iinfo(np.int64).max:
+        raise ValueError("state indices for bins must fit int64")
     observations = np.asarray(obs, dtype=np.float64)
-    if observations.ndim != 2 or observations.shape[1] != 4:
-        raise ValueError("obs must have shape (N, 4)")
-    if np.isnan(observations).any():
-        raise ValueError("obs must not contain NaN")
-
-    states = np.zeros(observations.shape[0], dtype=np.int64)
-    for dimension in range(4):
-        edges = np.linspace(OBS_LOW[dimension], OBS_HIGH[dimension], bins + 1)
-        indices = np.searchsorted(edges[1:-1], observations[:, dimension], side="right")
+    if observations.ndim != 2 or observations.shape[1] != 4 or np.isnan(observations).any():
+        raise ValueError("obs must have shape (N, 4) and contain no NaN")
+    states = np.zeros(len(observations), dtype=np.int64)
+    for dimension, (low, high) in enumerate(zip(OBS_LOW, OBS_HIGH)):
+        edges = np.linspace(low, high, bins + 1)[1:-1]
+        # Chỉ xét biên trong nên +/-inf cũng về bin biên; chiều cuối đổi nhanh nhất.
+        indices = np.searchsorted(edges, observations[:, dimension], side="right")
         states = states * bins + indices
     return states
 
 
 def plot_reward_by_bins(results, path):
-    """Vẽ từ results['grid']: mean +/- std của reward_mean giữa các seed.
-
-    Mỗi mức episodes thu samples là một đường; độ lệch chuẩn dùng ddof=0.
-    Không lấy trung bình các reward_std (độ lệch chuẩn trong từng seed).
+    """Input: results['grid'], đường dẫn PNG. Output: ghi mean ± std giữa các seed.
+    Mỗi mức episodes một đường; std dùng ddof=0 của reward_mean, không phải reward_std.
     """
     import matplotlib.pyplot as plt
 
-    rows = results["grid"]
-    if not rows:
+    if not results["grid"]:
         raise ValueError("results['grid'] must contain experiment results")
-
     groups = {}
-    for row in rows:
+    for row in results["grid"]:
         reward = float(row["reward_mean"])
         if not np.isfinite(reward):
             raise ValueError("reward_mean must be finite")
         groups.setdefault(row["episodes"], {}).setdefault(row["bins"], []).append(reward)
-
     fig, ax = plt.subplots(figsize=(8, 5))
     try:
         for episodes, by_bins in sorted(groups.items()):
-            bin_counts = sorted(by_bins)
-            means = [np.mean(by_bins[count]) for count in bin_counts]
-            stds = [np.std(by_bins[count], ddof=0) for count in bin_counts]
-            ax.errorbar(
-                bin_counts, means, yerr=stds, marker="o", capsize=4,
-                label=f"{episodes:,} sample episodes",
-            )
-        ax.set_xticks(sorted({row["bins"] for row in rows}))
-        ax.set_xlabel("Bins per state dimension")
-        ax.set_ylabel("Evaluation return (reward / episode)")
-        ax.set_title("CartPole: mean return +/- std across seeds")
+            counts = sorted(by_bins)
+            means = [np.mean(by_bins[b]) for b in counts]
+            stds = [np.std(by_bins[b], ddof=0) for b in counts]
+            ax.errorbar(counts, means, yerr=stds, marker="o", capsize=4, label=f"{episodes:,} sample episodes")
+        ax.set(xticks=sorted({row["bins"] for row in results["grid"]}), xlabel="Bins per state dimension",
+               ylabel="Evaluation return (reward / episode)", title="CartPole: mean return +/- std across seeds")
         ax.grid(True, alpha=0.3)
         ax.legend(title="Data collection")
         fig.tight_layout()
@@ -84,20 +65,14 @@ def plot_reward_by_bins(results, path):
 
 
 def _main():
-    import argparse
+    """Input: results/results.json. Output: reward_by_bins.png; thiếu dữ liệu thì báo chờ lượt 7."""
     import json
 
-    root = Path(__file__).resolve().parents[1]
-    parser = argparse.ArgumentParser(description="Plot CartPole reward by number of bins")
-    parser.add_argument("--results", type=Path, default=root / "results" / "results.json")
-    parser.add_argument("--output", type=Path, default=root / "results" / "reward_by_bins.png")
-    args = parser.parse_args()
-    if not args.results.is_file():
-        parser.exit(1, f"Missing {args.results}; waiting for turn 7 experiment results.\n")
-    with args.results.open(encoding="utf-8") as stream:
-        results = json.load(stream)
-    plot_reward_by_bins(results, args.output)
-    print(f"Saved {args.output}")
+    folder = Path(__file__).resolve().parents[1] / "results"
+    source = folder / "results.json"
+    if not source.is_file():
+        raise SystemExit(f"Missing {source}; waiting for turn 7 experiment results.")
+    plot_reward_by_bins(json.loads(source.read_text(encoding="utf-8")), folder / "reward_by_bins.png")
 
 
 if __name__ == "__main__":
