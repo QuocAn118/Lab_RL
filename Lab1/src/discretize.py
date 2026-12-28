@@ -65,19 +65,14 @@ def plot_reward_by_bins(results, path):
 
 
 def _main():
-    """Input: CLI --results/--output. Output: PNG; thiếu dữ liệu lượt 7 thì thoát mã 1."""
-    import argparse
+    """Input: results/results.json. Output: reward_by_bins.png; thiếu dữ liệu thì báo chờ lượt 7."""
     import json
 
-    root = Path(__file__).resolve().parents[1]
-    parser = argparse.ArgumentParser(description="Plot CartPole reward by number of bins")
-    parser.add_argument("--results", type=Path, default=root / "results" / "results.json")
-    parser.add_argument("--output", type=Path, default=root / "results" / "reward_by_bins.png")
-    args = parser.parse_args()
-    if not args.results.is_file():
-        parser.exit(1, f"Missing {args.results}; waiting for turn 7 experiment results.\n")
-    plot_reward_by_bins(json.loads(args.results.read_text(encoding="utf-8")), args.output)
-    print(f"Saved {args.output}")
+    folder = Path(__file__).resolve().parents[1] / "results"
+    source = folder / "results.json"
+    if not source.is_file():
+        raise SystemExit(f"Missing {source}; waiting for turn 7 experiment results.")
+    plot_reward_by_bins(json.loads(source.read_text(encoding="utf-8")), folder / "reward_by_bins.png")
 
 
 if __name__ == "__main__":

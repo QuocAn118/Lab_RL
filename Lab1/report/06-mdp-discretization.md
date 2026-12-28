@@ -48,7 +48,7 @@ python -m pytest
 python src/discretize.py
 ```
 
-Hai lệnh test chạy được ngay ở lượt 3. Lệnh cuối cần `results/results.json` từ lượt 7 và ghi `results/reward_by_bins.png`. Khi chưa có dữ liệu, chương trình báo đang chờ lượt 7 và không tạo ảnh. Có thể chỉ định file khác bằng `--results <file.json> --output <file.png>`; đường dẫn mặc định được tính từ vị trí module nên không phụ thuộc thư mục đang đứng.
+Hai lệnh test chạy được ngay ở lượt 3. Lệnh cuối đọc `results/results.json` từ lượt 7 và ghi `results/reward_by_bins.png`, không cần tham số dòng lệnh. Khi chưa có dữ liệu, chương trình báo đang chờ lượt 7 và không tạo ảnh. Đường dẫn được tính từ vị trí module nên không phụ thuộc thư mục đang đứng. Muốn vẽ dữ liệu khác, có thể gọi trực tiếp `plot_reward_by_bins(results, path)`.
 
 ## Kết quả
 
@@ -58,7 +58,7 @@ Hai lệnh test chạy được ngay ở lượt 3. Lệnh cuối cần `results
 
 Đã chạy `python -m pytest` ngày 21/12/2026 trong môi trường Python 3.13.18, NumPy 2.5.5, Matplotlib 3.11.2, Gymnasium 1.4.0, pytest 9.2.0: **35 test đạt**, gồm **27 test lượt 3** và 8 test môi trường đã có. Môi trường kiểm thử cục bộ nằm tại `Lab1/.venv/` (đã được `.gitignore` bỏ qua); trên Windows có thể dùng trực tiếp `.\.venv\Scripts\python.exe -m pytest` khi đang ở `Lab1/`.
 
-Ngày 28/12/2026, đã rút gọn module từ **104 xuống 84 dòng**, test từ **147 xuống 124 dòng**, giữ đủ 27 ca test của phần này. Chạy lại toàn bộ Lab 1 hiện có: **60/60 test đạt**, gồm cả model, VI và PI của các thành viên khác. Test CLI dùng `runpy` để kiểm tra đúng entry point, file PNG và mã thoát khi thiếu dữ liệu, tránh lỗi Windows từ chối mở tiến trình con. Đối chiếu riêng với bản trước rút gọn cho 28.035 chỉ số state (có cả biên/vượt khoảng và số bins lớn): kết quả giống hoàn toàn; ảnh biểu đồ từ cùng dữ liệu mẫu cũng giống từng byte. Đây là kiểm tra tương thích, không phải số liệu reward thực nghiệm.
+Ngày 28/12/2026, đã rút gọn module từ **104 xuống 79 dòng**, test từ **147 xuống 125 dòng**, giữ đủ 27 ca test của phần này. Chạy lại toàn bộ Lab 1 hiện có: **60/60 test đạt**, gồm cả model, VI và PI của các thành viên khác. Bản hiện tại bỏ các tùy chọn ngoài thiết kế; test dùng `runpy` chạy bản sao script, kiểm tra đường dẫn mặc định, PNG và thông báo khi thiếu dữ liệu. Đối chiếu riêng với bản trước rút gọn cho 28.035 chỉ số state (có cả biên/vượt khoảng và số bins lớn): kết quả giống hoàn toàn; ảnh biểu đồ từ cùng dữ liệu mẫu cũng giống từng byte. Đây là kiểm tra tương thích, không phải số liệu reward thực nghiệm.
 
 ### Thí nghiệm số bins — chờ lượt 7
 

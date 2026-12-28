@@ -1,7 +1,6 @@
 """Kiểm chứng ε-greedy, lịch giảm ε và biểu đồ bằng seed cố định."""
 
 import runpy
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -158,16 +157,14 @@ def test_plot_rejects_invalid_data(schedules, tmp_path):
         plot_schedules(schedules, tmp_path / "invalid.png")  # Không chạm ảnh báo cáo.
 
 
-def test_main_reads_hyperparameters_from_config(monkeypatch, tmp_path):
-    """Input: config giả và --output. Output: CLI dùng đúng cấu hình mới, không ghi cứng."""
+def test_main_reads_hyperparameters_from_config(monkeypatch):
+    """Input: config giả. Output: lịch dùng đúng cấu hình, ảnh lưu đúng đường dẫn thiết kế."""
     for name, value in dict(EPISODES=4, EPS_START=0.8, EPS_END=0.2, DECAYS=(0.5, 1.)).items():  # Chỉ thay trong test.
         monkeypatch.setattr(config, name, value)  # Tự khôi phục sau test.
-    output = tmp_path / "configured.png"  # Đích giả để kiểm tra chuyển tiếp tham số.
-    monkeypatch.setattr(sys, "argv", ["policy.py", "--output", str(output)])  # Loại argv của pytest.
-    captured = {}  # Chỉ chặn xuất ảnh, vẫn chạy thật lịch và parser.
+    captured = {}  # Chỉ chặn xuất ảnh, vẫn chạy thật lịch theo config.
 
     def capture(schedules, path):
-        """Input: lịch và path CLI tạo. Output: ghi nhận để đối chiếu."""
+        """Input: lịch và path chương trình tạo. Output: ghi nhận để đối chiếu."""
         captured.update(schedules=schedules, path=path)  # Kiểm tra cả dữ liệu và nơi lưu.
 
     monkeypatch.setattr(policy, "plot_schedules", capture)  # Không cần vẽ thêm ảnh cho test config.
@@ -175,15 +172,14 @@ def test_main_reads_hyperparameters_from_config(monkeypatch, tmp_path):
     assert list(captured["schedules"]) == ["decay = 0.5", "decay = 1"]  # Đọc đúng DECAYS giả.
     np.testing.assert_allclose(captured["schedules"]["decay = 0.5"], [0.8, 0.4, 0.2, 0.2])  # Đúng ba tham số còn lại.
     np.testing.assert_allclose(captured["schedules"]["decay = 1"], [0.8] * 4)  # Decay=1 giữ mức đầu.
-    assert captured["path"] == output  # Không bỏ qua --output.
+    assert captured["path"] == Path(policy.__file__).resolve().parents[1] / "results/epsilon_schedules.png"  # Đúng nơi nộp.
 
 
-def test_cli_can_run_outside_lab_directory(tmp_path, monkeypatch, capsys):
-    """Input: entry point từ cwd khác. Output: PNG và thông báo thành công."""
-    script = Path(__file__).resolve().parents[1] / "src" / "policy.py"  # Đường tuyệt đối không phụ thuộc cwd.
-    output = tmp_path / "epsilon_schedules.png"  # Không ghi đè biểu đồ báo cáo.
-    monkeypatch.chdir(tmp_path)  # Thay cwd thật để kiểm tra đường dẫn.
-    monkeypatch.setattr(sys, "argv", [str(script), "--output", str(output)])  # Dùng parser thật.
+def test_cli_can_run_outside_lab_directory(tmp_path, monkeypatch):
+    """Input: script trong Lab2 giả, cwd ở ngoài. Output: PNG tại results, không cần tùy chọn."""
+    script = tmp_path / "src/policy.py"  # Giữ cấu trúc src/results nhưng không chạm bài nộp thật.
+    script.parent.mkdir()  # Chuẩn bị thư mục chứa bản sao script.
+    script.write_bytes(Path(policy.__file__).read_bytes())  # Chạy đúng code thật, không sửa đường dẫn trong code.
+    monkeypatch.chdir(tmp_path.parent)  # Cwd khác thư mục Lab2 giả.
     runpy.run_path(str(script), run_name="__main__")  # Không cần quyền mở tiến trình con trên Windows.
-    assert "Saved" in capsys.readouterr().out  # CLI thông báo ghi file thành công.
-    assert output.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")  # Ảnh được tạo thật từ config.
+    assert (tmp_path / "results/epsilon_schedules.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")  # Đúng đích mặc định.

@@ -16,8 +16,9 @@ def epsilon_greedy(Q, state, epsilon, rng):
         raise ValueError("epsilon must be a number in [0, 1]")  # Không âm thầm dùng ε sai.
     if rng.random() < epsilon:  # Chỉ dùng rng được cấp để tái lập cả chuỗi theo seed.
         return int(rng.integers(Q.shape[1]))  # Khám phá gồm cả action đang tốt nhất.
-    values = Q[state]  # Chỉ đọc hàng hiện tại, không sửa hoặc quét cả Q-table.
-    best = np.flatnonzero(values == values.max())  # Giữ mọi cực đại, tránh thiên lệch argmax.
+    values = Q[state].tolist()  # Hàng Q ít action: dùng list để dễ đọc và giảm xử lý NumPy.
+    highest = max(values)  # Tìm giá trị tốt nhất tại state hiện tại.
+    best = [a for a, value in enumerate(values) if value == highest]  # Giữ mọi action hòa cực đại.
     return int(best[rng.integers(len(best))])  # Chọn đều trong nhóm tốt nhất, tránh rng.choice.
 
 
@@ -65,19 +66,13 @@ def plot_schedules(schedules, path):
 
 
 def _main():
-    """Input: CLI --output tùy chọn. Output: PNG của các lịch lấy từ config.py."""
-    import argparse
-
-    root = Path(__file__).resolve().parents[1]  # Đường dẫn không phụ thuộc cwd.
-    parser = argparse.ArgumentParser(description="Plot epsilon schedules from config.py")  # Giữ CLI dùng lại.
-    parser.add_argument("--output", type=Path, default=root / "results" / "epsilon_schedules.png")  # Đích mặc định.
-    args = parser.parse_args()  # Chỉ tùy chọn nơi lưu; không ghi lại siêu tham số.
+    """Input: config.py. Output: ghi results/epsilon_schedules.png, không cần tùy chọn CLI."""
     schedules = {  # Đọc toàn bộ cấu hình chung để hai thuật toán dùng cùng lịch.
         f"decay = {decay:g}": epsilon_schedule(config.EPISODES, config.EPS_START, config.EPS_END, decay)
         for decay in config.DECAYS
     }
-    plot_schedules(schedules, args.output)  # Dùng hàm vẽ công khai để tạo lại ảnh.
-    print(f"Saved {args.output}")  # Thông báo ASCII hợp terminal Windows.
+    path = Path(__file__).resolve().parents[1] / "results" / "epsilon_schedules.png"  # Lưu đúng thiết kế.
+    plot_schedules(schedules, path)  # Chạy python src/policy.py là tạo lại biểu đồ.
 
 
 if __name__ == "__main__":  # Import policy không tự tạo biểu đồ.

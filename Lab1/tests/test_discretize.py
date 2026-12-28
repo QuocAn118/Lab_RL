@@ -2,7 +2,6 @@
 
 import json
 import runpy
-import sys
 from itertools import product
 from pathlib import Path
 
@@ -14,6 +13,7 @@ from matplotlib.axes import Axes
 import numpy as np
 import pytest
 
+import discretize as module
 from discretize import discretize, plot_reward_by_bins
 
 
@@ -101,24 +101,25 @@ def test_plot_rejects_empty_results(tmp_path):
         plot_reward_by_bins({"grid": []}, tmp_path / "empty.png")
 
 
-def test_plot_command_from_another_directory(sample_results, tmp_path, monkeypatch, capsys):
-    source = tmp_path / "results.json"
+@pytest.fixture
+def script(tmp_path, monkeypatch):
+    """Sao chép script vào Lab1 giả để kiểm tra đường dẫn mặc định mà không chạm dữ liệu thật."""
+    path = tmp_path / "src/discretize.py"
+    path.parent.mkdir()
+    path.write_bytes(Path(module.__file__).read_bytes())
+    monkeypatch.chdir(tmp_path.parent)
+    return path
+
+
+def test_plot_command_from_another_directory(sample_results, tmp_path, script):
+    source = tmp_path / "results/results.json"
+    source.parent.mkdir()
     source.write_text(json.dumps(sample_results), encoding="utf-8")
-    output = tmp_path / "reward_by_bins.png"
-    script = Path(__file__).resolve().parents[1] / "src" / "discretize.py"
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(sys, "argv", [str(script), "--results", str(source), "--output", str(output)])
     runpy.run_path(str(script), run_name="__main__")  # Chạy CLI thật mà không mở tiến trình con.
-    assert "Saved" in capsys.readouterr().out
-    assert output.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    assert (tmp_path / "results/reward_by_bins.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 
 
-def test_plot_command_missing_results(tmp_path, monkeypatch, capsys):
-    script = Path(__file__).resolve().parents[1] / "src" / "discretize.py"
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(sys, "argv", [str(script), "--results", str(tmp_path / "missing.json")])
-    with pytest.raises(SystemExit) as error:
+def test_plot_command_missing_results(tmp_path, script):
+    with pytest.raises(SystemExit, match="waiting for turn 7"):
         runpy.run_path(str(script), run_name="__main__")
-    assert error.value.code == 1
-    assert "waiting for turn 7" in capsys.readouterr().err
-    assert not (tmp_path / "reward_by_bins.png").exists()
+    assert not (tmp_path / "results/reward_by_bins.png").exists()
