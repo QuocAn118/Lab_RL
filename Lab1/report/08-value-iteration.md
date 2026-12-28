@@ -32,7 +32,30 @@ Trên thang log, `delta` giảm tuyến tính (tương ứng giảm theo cấp s
 
 ### 1. Phương pháp nào hội tụ nhanh hơn, VI hay PI?
 
-**Chờ lượt 6 (chưa có Policy Iteration).** Câu hỏi này sẽ được trả lời bằng số liệu chạy thật sau khi hoàn thành và gộp `src/policy_iteration.py` (hiện mới có số liệu của Value Iteration: `1376` vòng, `1.0574 s` trên cấu hình `10 bins`, `10.000 episodes`, `seed = 0`).
+Tùy theo tiêu chí đo tốc độ hội tụ. So sánh bằng số liệu đo trên cùng máy từ báo cáo 09 (`bins = 10`, `episodes = 10.000`, `seed = 0`, `gamma = 0.99`, `tol = 1e-6`, 8 lần chạy xen kẽ):
+
+| Tiêu chí | Value Iteration (VI) | Policy Iteration (PI) | Nhanh hơn |
+| --- | ---: | ---: | --- |
+| Số vòng lặp ngoài (`iters`, ổn định) | 1.376 | 9 | **PI** (ít hơn ~153 lần) |
+| Tổng số lượt quét (`sweeps`, ổn định) | 1.376 | 9.061 | **VI** (ít hơn ~6,59 lần) |
+| Thời gian trung vị (8 lần xen kẽ) | 0,3207 s | 0,2240 s | **PI** (nhanh hơn ~30%) |
+| Khoảng thời gian (`min–max`, 8 lần) | 0,3139–0,3281 s | 0,2206–0,2398 s | **PI** |
+
+*(Lưu ý: không so trực tiếp thời gian của PI với mốc `1.0574 s` ở mục Kết quả vì khác máy; phải dùng cặp số đo cùng máy `0,3207 s` vs `0,2240 s` ở báo cáo 09.)*
+
+**Giải thích lý do:**
+
+- **Số vòng lặp ngoài (`iters`) — PI nhanh hơn áp đảo (`9` vs `1.376`):**
+  - VI cập nhật $V$ từng bước theo toán tử Bellman tối ưu; với $\gamma = 0.99$ và chu trình sống nhận reward `+1` liên tục, độ lệch giảm theo $\delta_k \approx 0.99^{k-1}$, nên bắt buộc cần $k \approx \frac{\ln(10^{-6})}{\ln(0.99)} + 1 \approx 1.376$ vòng mới đạt `< 1e-6`.
+  - PI đánh giá đầy đủ $V^{\pi}$ của policy hiện tại rồi mới cải thiện $\pi' = \arg\max_a Q^{\pi}(s,a)$, nhờ đó mỗi bước nhảy trực tiếp sang policy tốt hơn (tăng đơn điệu trên tập hữu hạn policy) nên chỉ cần **9** vòng cải thiện là dừng.
+- **Tổng số lượt quét (`sweeps`, ổn định giữa các máy) — VI ít hơn (`1.376` vs `9.061`):**
+  - Vì Policy Evaluation trong `src/policy_iteration.py` dùng đánh giá lặp tới cùng ngưỡng `tol = 1e-6` với $\gamma = 0.99$. Dù đã dùng warm-start (giữ lại `V` từ vòng trước), khi policy đổi ở nhiều trạng thái, mỗi vòng đánh giá vẫn cần hàng trăm đến hơn nghìn lượt quét; cộng dồn 9 vòng ra **9.061** lượt quét.
+  - VI chỉ chạy đúng một quá trình co $0.99^k$ từ $V = 0$ tới $V^*$ (gộp luôn phép `max` ở mỗi bước), nên tổng lượt quét đúng bằng **1.376**.
+- **Thời gian chạy thực tế — PI nhanh hơn ~30% (`0,2240 s` vs `0,3207 s`) dù quét nhiều gấp 6,59 lần:**
+  - Mỗi vòng của VI đều gọi `q_values()` trên **cả 2 hành động** (`n_states * 2 = 20.000` ô, toàn bộ cạnh `model.P_sa`) rồi lấy `np.max` trên mảng 2D — lặp lại **1.376** lần.
+  - Mỗi lượt quét Policy Evaluation của PI chỉ xử lý **1 hành động cố định** `policy[s]` đã lọc sẵn (~một nửa số cạnh, mảng 1D `10.000` phần tử) bằng `np.bincount`, không tính `Q` hay `max`; hàm `q_values()` chỉ gọi đúng **9** lần ở bước cải thiện policy. Vì mỗi lượt quét của PI nhẹ hơn nhiều lần nên tổng thời gian vẫn nhỏ hơn. Tuy nhiên, thời gian thực tế phụ thuộc phần cứng và cách cài đặt nên không kết luận PI luôn nhanh hơn trên mọi máy.
+
+**Kết luận:** Cả hai hội tụ về cùng nghiệm tối ưu (`V_max = 100,00`, `max |V_vi - V_pi| = 9,863e-05`, trùng khớp policy **99,76%** trên 10.000 state và **96,47%** trên 680 state đã quan sát). **PI** hội tụ nhanh hơn theo số vòng lặp ngoài và thời gian chạy thực tế trong lần đo này, còn **VI** hội tụ với ít tổng số lượt quét hơn.
 
 ### 2. Dynamic Programming có cần environment model không?
 
@@ -47,4 +70,4 @@ Vì môi trường `CartPole-v1` là mô phỏng liên tục không cung cấp s
 - Giá trị `V_max = 100.00` là giá trị trên **model rời rạc hóa ước lượng** (có thể xuất hiện chu trình sống không chuyển về state thất bại do rời rạc hóa hoặc thiếu mẫu); chưa khẳng định được hiệu quả của `policy` khi chạy trên `CartPole-v1` thật (sẽ đánh giá ở lượt 7).
 - Độ chính xác của `policy` bị giới hạn bởi chất lượng model của lượt 4 (mất thông tin do rời rạc hóa và Random Agent khó khám phá các vùng trạng thái ít gặp).
 - Các cặp `(s, a)` chưa từng quan sát có `Q = 0`; state chưa từng quan sát cả hai hành động mặc định chọn action `0`.
-- Chưa có số liệu Policy Iteration (lượt 6) và chưa chạy lưới 60 cấu hình (lượt 7).
+- Số liệu so sánh VI và PI mới đo trên 1 cấu hình, 1 seed (`10 bins`, `10.000 episodes`, `seed = 0`) từ báo cáo 09; đánh giá trên lưới 60 cấu hình và 5 seed được thực hiện ở báo cáo 10.
