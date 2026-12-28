@@ -20,7 +20,7 @@ Q(s,a) ← Q(s,a) + α [r + γ Q(s',a') − Q(s,a)]
 - `terminated` (rơi hố, tới đích): target chỉ là r. `truncated` (hết số bước cho phép): vẫn chọn a' và cộng γ·Q(s',a').
 - Tạo một `np.random.default_rng(seed)` cho cả lần train; `env.reset(seed=seed)` chỉ ở episode đầu, các episode sau gọi `env.reset()`.
 - α ngoài (0, 1], γ ngoài [0, 1] hoặc `epsilons` rỗng thì báo `ValueError`.
-- Chạy `python src/sarsa.py` train một seed với cấu hình trong `config.py`, in Q-table và tỉ lệ thắng của 1.000 episode cuối. Một lần train mất khoảng 1 phút.
+- Chạy `python src/sarsa.py` train một seed với cấu hình trong `config.py`, in Q-table và tỉ lệ thắng của 1.000 episode cuối. Một lần train mất khoảng 1–2 phút.
 
 ## Cần test
 - Bọc môi trường để ghi lại từng bước (s, a, r, s'), rồi tự tính lại Q từ bản ghi, với a' là action của bước kế tiếp. Kết quả phải khớp Q trả về. Dùng ε = 1, `is_slippery=False`, khoảng 1.000 episode để chắc chắn có lần tới đích; nếu không, Q toàn 0 và test không kiểm tra được gì. Episode bị `truncated` không ghi được a' cuối cùng, nên chọn seed không có episode nào như vậy.

@@ -117,4 +117,4 @@ Tổng cộng 7 biểu đồ, 10 file ảnh.
 | --- | --- | --- |
 | FrozenLake không phạt khi rơi hố, nên hai thuật toán có thể ngang nhau (chạy nháp: cùng khoảng 74%) | số liệu có thể không cho thấy SARSA an toàn hơn | báo đúng số đo; giải thích riêng phần lý thuyết và vì sao môi trường này không thể hiện rõ |
 | α cố định và băng trơn nên Q vẫn dao động quanh giá trị đúng | `delta` không về 0 | xem `delta` có giảm rồi đi ngang, và tỉ lệ thắng có ổn định không |
-| 40 lần train: 30 lần trên 4x4, mỗi lần khoảng 1 phút (đo thử với SARSA); 10 lần trên 8x8, ước tính khoảng 2 phút | chạy tuần tự mất gần một tiếng | chạy song song bằng `evaluate.run_many`; mỗi cấu hình chỉ train một lần rồi dùng lại kết quả |
+| 40 lần train: 30 lần trên 4x4, mỗi lần khoảng 1,5–2 phút (đo với Q-learning ở lượt 3); 10 lần trên 8x8, ước tính khoảng 3 phút | chạy tuần tự mất hơn một tiếng | chạy song song bằng `evaluate.run_many`; mỗi cấu hình chỉ train một lần rồi dùng lại kết quả |

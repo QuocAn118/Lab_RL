@@ -15,7 +15,7 @@ Train cả hai thuật toán với ba mức decay (nhanh, vừa, chậm), so sá
 | `plot_decay(results, path)` | dict ở trên, đường dẫn PNG | file PNG |
 
 - Không viết lại vòng lặp train hay phần chạy song song: tạo danh sách (thuật toán, decay, seed), gọi `evaluate.run_many`, rồi gom kết quả theo khóa.
-- Có 30 lần train, mỗi lần khoảng 1 phút, `run_many` chạy chúng song song. Trên Windows, chỗ gọi `run_decay` phải nằm trong `if __name__ == "__main__":`.
+- Có 30 lần train, mỗi lần khoảng 1,5–2 phút, `run_many` chạy chúng song song. Trên Windows, chỗ gọi `run_decay` phải nằm trong `if __name__ == "__main__":`.
 - Biểu đồ có hai khung, mỗi thuật toán một khung, dùng chung trục dọc. Mỗi khung có 3 đường tỉ lệ thắng (trung bình trượt, trung bình qua các seed) ứng với 3 mức decay. Dùng lại `evaluate.moving_average`.
 - Chạy `python src/decay_experiment.py` với `DECAYS` và `SEEDS`, in bảng kết quả và vẽ biểu đồ.
 

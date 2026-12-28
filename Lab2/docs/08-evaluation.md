@@ -25,7 +25,7 @@ Viết hàm đánh giá policy đã học, hàm chạy trọn một lần thí n
 - `optimal_win_rate` tính bằng quy hoạch động trên `env.unwrapped.P`, không cần train. Bắt đầu với V = 0, lặp đúng số bước tối đa của map: V mới(s) = max_a Σ p · (r + V(s') nếu chưa kết thúc). Kết quả là V của ô 0.
 - Learning curve: trục ngang là episode, trục dọc là tỉ lệ thắng (trung bình trượt `WINDOW` episode). Mỗi thuật toán một đường trung bình qua các seed, kèm dải mờ ± độ lệch chuẩn. Giá trị đầu tiên của đường nằm ở episode thứ `WINDOW`.
 - So sánh map: hai khung cạnh nhau, dùng chung trục dọc, mỗi map một khung. Vẽ đường như learning curve, thêm đường ngang ở mức trần của map đó.
-- Chạy `python src/evaluate.py`: train 2 map × 2 thuật toán × 5 seed ở `EPS_DECAY` bằng `run_many`, in bảng kết quả và vẽ hai biểu đồ. Một lần train mất khoảng 1 phút với 4x4, ước tính 2 phút với 8x8.
+- Chạy `python src/evaluate.py`: train 2 map × 2 thuật toán × 5 seed ở `EPS_DECAY` bằng `run_many`, in bảng kết quả và vẽ hai biểu đồ. Một lần train mất khoảng 1,5–2 phút với 4x4, ước tính 3 phút với 8x8.
 
 ## Cần test
 Dùng `is_slippery=False` và Q tự đặt để biết trước kết quả, không cần train:
