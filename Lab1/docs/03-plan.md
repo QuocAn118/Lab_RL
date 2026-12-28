@@ -11,7 +11,7 @@ Làm theo lượt: người trước bàn giao xong thì người sau mới bắ
 | 3 | Nguyễn Thanh Bình | `src/discretize.py`, test, `report/06-mdp-discretization.md` | — | test giá trị giữa khoảng, ngoài khoảng, `bins` không hợp lệ | Xong |
 | 4 | Huỳnh Công Xuân Bảo | `src/model.py`, test, `report/07-transition-model.md` | `discretize` | tổng P̂ của mỗi (s,a) đã thấy bằng 1 | Xong |
 | 5 | Hồ Hữu An | `src/value_iteration.py`, test, biểu đồ 4, `report/08-value-iteration.md` | `model` | đúng đáp án trên MDP nhỏ tính tay | Xong |
-| 6 | Nguyễn Hoàng Đăng | `src/policy_iteration.py`, test, biểu đồ 5, `report/09-policy-iteration.md` | `model`, `value_iteration` | cùng policy với VI trên MDP nhỏ | Chưa làm |
+| 6 | Nguyễn Hoàng Đăng | `src/policy_iteration.py`, test, biểu đồ 5, `report/09-policy-iteration.md` | `model`, `value_iteration` | cùng policy với VI trên MDP nhỏ | Xong |
 | 7 | Phạm Hải Đăng | `src/evaluate.py`, `src/main.py`, test, `results/`, biểu đồ 6, `report/10-evaluation-analysis.md` | tất cả module trên | `python src/main.py` chạy hết và ghi `results/` | Chưa làm |
 
 ## Sau lượt 7
