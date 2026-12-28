@@ -83,6 +83,8 @@ Các test tần suất dùng sai số tuyệt đối tối đa 0,02 (2 điểm p
 
 Ngày 26/12/2026, đã chạy `python -m pytest -q` trên Python 3.13.18, NumPy 2.5.5, Matplotlib 3.11.2, Gymnasium 1.4.0 và pytest 9.2.0: **59/59 test đạt**, gồm **51 test policy** và 8 test môi trường có sẵn.
 
+Ngày 28/12/2026, đã rút gọn module từ **160 xuống 84 dòng**, test từ **305 xuống 189 dòng**, vẫn giữ đủ 51 ca test policy. Chú thích chuyển thành câu ngắn ngay cạnh dòng xử lý; docstring vẫn ghi input/output; các kiểm tra phân phối dùng chung một test tham số hóa. Chạy lại toàn bộ Lab 2: **59/59 test đạt**. Đối chiếu với bản trước rút gọn: 10.240 action theo cùng seed khớp nguyên chuỗi; các lịch ε và file PNG của ba lịch giống hoàn toàn. Không đổi siêu tham số, giao diện hoặc cách chọn action.
+
 [test_policy.py](../tests/test_policy.py) kiểm tra chọn đúng state, ε = 0, ε = 1, hòa Q, xác suất trộn ở ε trung gian, kiểu `int`, không sửa Q, cùng seed cho cùng chuỗi action và không dùng RNG toàn cục. Phần lịch kiểm tra ví dụ tính tay, ba mức decay từ cấu hình, giới hạn 0/1 của decay, một episode, lịch hằng và lỗi tham số. Phần vẽ kiểm tra tọa độ/chú thích từng đường, PNG được ghi thật, đóng hình, dữ liệu sai và entry point khi đổi thư mục làm việc. Một test thay cấu hình tạm thời để xác nhận CLI không ghi cứng siêu tham số; thay đổi này chỉ có hiệu lực trong test.
 
 Ngoài bộ test, đã chạy lệnh vẽ mặc định trong `Lab2/` và chạy script từ thư mục gốc repository với `--output`: cả hai đều tạo PNG thành công. Biểu đồ nộp kèm ở trên là file từ cấu hình thật, không phải cấu hình tạm trong test.

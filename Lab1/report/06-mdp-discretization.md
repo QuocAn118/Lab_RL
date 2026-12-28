@@ -58,6 +58,8 @@ Hai lệnh test chạy được ngay ở lượt 3. Lệnh cuối cần `results
 
 Đã chạy `python -m pytest` ngày 21/12/2026 trong môi trường Python 3.13.18, NumPy 2.5.5, Matplotlib 3.11.2, Gymnasium 1.4.0, pytest 9.2.0: **35 test đạt**, gồm **27 test lượt 3** và 8 test môi trường đã có. Môi trường kiểm thử cục bộ nằm tại `Lab1/.venv/` (đã được `.gitignore` bỏ qua); trên Windows có thể dùng trực tiếp `.\.venv\Scripts\python.exe -m pytest` khi đang ở `Lab1/`.
 
+Ngày 28/12/2026, đã rút gọn module từ **104 xuống 84 dòng**, test từ **147 xuống 124 dòng**, giữ đủ 27 ca test của phần này. Chạy lại toàn bộ Lab 1 hiện có: **60/60 test đạt**, gồm cả model, VI và PI của các thành viên khác. Test CLI dùng `runpy` để kiểm tra đúng entry point, file PNG và mã thoát khi thiếu dữ liệu, tránh lỗi Windows từ chối mở tiến trình con. Đối chiếu riêng với bản trước rút gọn cho 28.035 chỉ số state (có cả biên/vượt khoảng và số bins lớn): kết quả giống hoàn toàn; ảnh biểu đồ từ cùng dữ liệu mẫu cũng giống từng byte. Đây là kiểm tra tương thích, không phải số liệu reward thực nghiệm.
+
 ### Thí nghiệm số bins — chờ lượt 7
 
 Số state thường và số cặp `(s,a)` dưới đây tính trực tiếp từ kích thước lưới, không phải số liệu reward đã đo:
