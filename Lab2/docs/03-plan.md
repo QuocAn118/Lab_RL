@@ -9,7 +9,7 @@ Làm theo lượt: người trước bàn giao xong thì người sau mới bắ
 | 1 | Hồ Hữu An | `pytest.ini`, `src/config.py`, `src/env_info.py`, test, `report/04-environment.md` | — | test đúng số state, 4 action, giới hạn bước của cả hai map | Xong |
 | 2 | Nguyễn Thanh Bình | `src/policy.py`, test, biểu đồ 1, `report/05-epsilon-greedy.md` | `config` | ε = 0 luôn chọn Q lớn nhất, ε = 1 chọn đều các action, Q bằng nhau thì chọn ngẫu nhiên | Xong |
 | 3 | Nguyễn Quốc An | `src/q_learning.py`, test, biểu đồ 2 và 3, `report/06-q-learning.md` | `env_info`, `policy` | một bước cập nhật đúng số tính tay; không trơn thì tới đích trong 6 bước | Xong |
-| 4 | Phạm Hải Đăng | `src/sarsa.py`, test, `report/07-sarsa.md` | `env_info`, `policy` | như lượt 3, target dùng đúng a' được chọn | Chưa làm |
+| 4 | Phạm Hải Đăng | `src/sarsa.py`, test, `report/07-sarsa.md` | `env_info`, `policy` | như lượt 3, target dùng đúng a' được chọn | Xong |
 | 5 | Huỳnh Công Xuân Bảo | `src/evaluate.py`, test, biểu đồ 4 và 7, `report/08-evaluation.md` | `q_learning`, `sarsa` | ba tỉ lệ cộng lại bằng 1; tỉ lệ thắng trên 4x4 ≥ 70% ở cấu hình chính | Chưa làm |
 | 6 | Nguyễn Thị Vân Anh | `src/decay_experiment.py`, test, biểu đồ 5, `report/09-epsilon-decay.md` | `evaluate` | đủ 3 mức decay × 2 thuật toán × 5 seed | Chưa làm |
 | 7 | Nguyễn Hoàng Đăng | `src/safety.py`, `src/main.py`, test, `results/`, biểu đồ 6, `report/10-safety-analysis.md` | tất cả module trên | `python src/main.py` chạy hết và ghi `results/` | Chưa làm |
