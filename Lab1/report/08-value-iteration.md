@@ -67,7 +67,7 @@ Vì môi trường `CartPole-v1` là mô phỏng liên tục không cung cấp s
 
 ## Giới hạn
 
-- Giá trị `V_max = 100.00` là giá trị trên **model rời rạc hóa ước lượng** (có thể xuất hiện chu trình sống không chuyển về state thất bại do rời rạc hóa hoặc thiếu mẫu); chưa khẳng định được hiệu quả của `policy` khi chạy trên `CartPole-v1` thật (sẽ đánh giá ở lượt 7).
+- Giá trị `V_max = 100.00` là giá trị trên **model rời rạc hóa ước lượng** (có thể xuất hiện chu trình sống không chuyển về state thất bại do rời rạc hóa hoặc thiếu mẫu); chưa khẳng định được hiệu quả của `policy` khi chạy trên `CartPole-v1` thật (xem báo cáo 10).
 - Độ chính xác của `policy` bị giới hạn bởi chất lượng model của lượt 4 (mất thông tin do rời rạc hóa và Random Agent khó khám phá các vùng trạng thái ít gặp).
 - Các cặp `(s, a)` chưa từng quan sát có `Q = 0`; state chưa từng quan sát cả hai hành động mặc định chọn action `0`.
 - Số liệu so sánh VI và PI mới đo trên 1 cấu hình, 1 seed (`10 bins`, `10.000 episodes`, `seed = 0`) từ báo cáo 09; đánh giá trên lưới 60 cấu hình và 5 seed được thực hiện ở báo cáo 10.

@@ -121,4 +121,4 @@ xây dựng từ model, không trực tiếp chứng minh
 - Random Agent không đảm bảo khám phá toàn bộ không gian trạng thái.
 - Quá trình rời rạc hóa làm mất một phần thông tin của trạng thái liên tục.
 - Các cặp trạng thái – hành động chưa được quan sát có giá trị Q mặc định bằng 0.
-- Chưa có kết quả thí nghiệm đầy đủ để đánh giá ảnh hưởng của số lượng samples.
+- Mới khảo sát tới 10.000 episodes, với 10 bins và 5 seed.
