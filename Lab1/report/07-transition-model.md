@@ -23,23 +23,98 @@ Mô hình sử dụng biểu diễn thưa để tiết kiệm bộ nhớ. Hàm `
 
 Các bài kiểm thử đã đạt yêu cầu, bao gồm kiểm tra tính tái lập theo seed, tổng xác suất chuyển trạng thái, reward trung bình, trạng thái thất bại và giá trị Q trên dữ liệu tự tạo.
 
-Biểu đồ và kết quả thực nghiệm chính thức sẽ được bổ sung sau lượt 7.
+### Ảnh hưởng của số lượng samples đến chất lượng model
 
+Thí nghiệm được thực hiện trên môi trường CartPole-v1,
+cố định 10 bins trên mỗi chiều trạng thái và thay đổi
+số episodes thu thập mẫu lần lượt là 100, 500, 1.000
+và 10.000 episodes.
+
+Mỗi cấu hình được thực nghiệm trên 5 seed. Giá trị
+Mean ± Std thể hiện trung bình và độ lệch chuẩn
+của kết quả giữa các seed.
+
+![Reward theo số lượng episodes](../results/reward_by_samples.png)
+
+*Hình: Reward trung bình và độ bao phủ các cặp
+trạng thái – hành động theo số episodes thu mẫu.*
+
+| Episodes | Transitions trung bình | Reward (Mean ± Std) | Độ bao phủ (%) |
+| ---: | ---: | ---: | ---: |
+| 100 | 2.207,6 | 80,846 ± 12,043 | 1,432 ± 0,097 |
+| 500 | 11.175,4 | 153,922 ± 10,159 | 2,209 ± 0,092 |
+| 1.000 | 22.526,4 | 152,696 ± 13,952 | 2,737 ± 0,114 |
+| 10.000 | 222.548,6 | 189,812 ± 5,554 | 5,742 ± 0,160 |
+
+### Nhận xét kết quả
+
+- Khi tăng từ 100 lên 500 episodes, reward trung bình
+  tăng từ 80,846 lên 153,922, tương đương khoảng 90,4%.
+  Điều này cho thấy hiệu quả rõ rệt của việc bổ sung samples.
+
+- Tại 1.000 episodes, reward giảm nhẹ xuống 152,696
+  mặc dù độ bao phủ tăng lên 2,737%. Kết quả cho thấy
+  tăng số lượng samples không bảo đảm reward luôn tăng.
+
+- Cấu hình 10.000 episodes đạt reward trung bình cao nhất
+  là 189,812 và độ lệch chuẩn thấp nhất là 5,554,
+  cho thấy kết quả ổn định hơn giữa các seed.
+
+- Độ bao phủ tăng từ 1,432% lên 5,742% khi tăng số
+  episodes từ 100 lên 10.000.
+
+Nhìn chung, việc tăng lượng samples giúp mở rộng độ
+bao phủ và cải thiện hiệu quả policy. Tuy nhiên,
+chất lượng model còn phụ thuộc vào sự phân bố
+của dữ liệu thu thập được.
 ## Trả lời câu hỏi
 
 ### 1. Cần bao nhiêu samples để ước lượng tốt?
 
-Số lượng samples cần thiết phụ thuộc vào kích thước không gian trạng thái, mức độ bao phủ các cặp trạng thái – hành động và sự ổn định của xác suất ước lượng.
+Dựa trên kết quả thực nghiệm, 500 episodes với khoảng
+11.175 transitions trung bình đã cải thiện đáng kể
+reward so với cấu hình 100 episodes.
 
-Khi tăng số lượng episodes, mô hình có cơ hội quan sát nhiều transitions hơn. Tuy nhiên, không thể khẳng định một số lượng samples cụ thể là đủ nếu chưa đánh giá thực nghiệm.
+Trong các cấu hình được khảo sát, 10.000 episodes
+với khoảng 222.549 transitions trung bình mang lại
+kết quả tốt nhất, đạt reward trung bình 189,812
+và độ lệch chuẩn 5,554.
 
-Kết luận định lượng sẽ được bổ sung sau lượt 7 với các mức 100, 500, 1.000 và 10.000 episodes.
+Nếu ưu tiên hiệu quả và tiết kiệm chi phí thu thập
+dữ liệu, 500 episodes là một lựa chọn phù hợp.
+Nếu ưu tiên reward và độ ổn định, 10.000 episodes
+là cấu hình tốt nhất trong phạm vi thí nghiệm.
+
+Tuy nhiên, chưa thể khẳng định 10.000 episodes là
+số lượng mẫu tối ưu tuyệt đối vì chưa khảo sát
+các mức episodes lớn hơn.
 
 ### 2. Model ước lượng có chính xác không?
 
-Mô hình là một xấp xỉ của môi trường thực tế. Độ chính xác phụ thuộc vào số lượng samples, cách rời rạc hóa và khả năng khám phá của Random Agent.
+Model ước lượng có khả năng hỗ trợ xây dựng policy
+hiệu quả nhưng chưa thể coi là hoàn toàn chính xác.
 
-Những cặp trạng thái – hành động ít được quan sát có thể có xác suất ước lượng chưa ổn định. Chất lượng mô hình cần được đánh giá thêm thông qua hiệu quả của policy trên môi trường thực tế sau lượt 7.
+Với 10 bins, không gian trạng thái gồm 10.000 trạng
+thái thường và 20.000 cặp trạng thái – hành động.
+
+Ngay cả khi thu thập 10.000 episodes, độ bao phủ
+trung bình chỉ đạt 5,742%, nghĩa là khoảng 94,258%
+các cặp trạng thái – hành động trong lưới chưa
+được quan sát.
+
+Nguyên nhân chính gồm:
+
+- Random Agent không khám phá đồng đều không gian
+  trạng thái.
+- Rời rạc hóa làm mất một phần thông tin của
+  trạng thái liên tục.
+- Những cặp trạng thái – hành động chưa được quan sát
+  không có đủ samples để ước lượng xác suất chuyển.
+
+Mặc dù reward đạt 189,812 ở cấu hình tốt nhất,
+kết quả này chỉ phản ánh hiệu quả của policy được
+xây dựng từ model, không trực tiếp chứng minh
+độ chính xác của xác suất chuyển trạng thái.
 
 ## Giới hạn
 
