@@ -11,10 +11,31 @@ Q(s,a) ← Q(s,a) + α [r + γ Q(s',a') − Q(s,a)]
 - Siêu tham số lấy từ `src/config.py`: α = 0,1; γ = 0,99; ε giảm từ 1,0 xuống 0,01 (decay 0,9995); 20.000 episodes.
 
 ## Kết quả
-Chưa đo. Điền sau khi chạy `python src/sarsa.py`.
+Kết quả chạy `python src/sarsa.py` trên map `4x4`, `is_slippery=True`, cấu hình từ `src/config.py` (α = 0,1; γ = 0,99; ε: 1,0 → 0,01, decay = 0,9995; 20.000 episodes; seed = 0):
 
-- Tỉ lệ thắng 1.000 episode cuối (seed 0): chưa đo.
-- Q-table thu được: chưa đo.
+- **Tỉ lệ thắng 1.000 episode cuối (seed 0):** **70,0%**.
+- **Q-table thu được** (hàng = state `0..15`, cột = trái, xuống, phải, lên; làm tròn 4 chữ số):
+
+```text
+[[0.5271 0.4729 0.4663 0.4713]
+ [0.3386 0.2511 0.1862 0.4863]
+ [0.3916 0.3544 0.3526 0.4252]
+ [0.2863 0.2516 0.2896 0.4024]
+ [0.5368 0.3512 0.3208 0.256 ]
+ [0.     0.     0.     0.    ]
+ [0.1467 0.0606 0.2767 0.156 ]
+ [0.     0.     0.     0.    ]
+ [0.4254 0.4633 0.3384 0.5753]
+ [0.3632 0.6391 0.4335 0.3669]
+ [0.5919 0.3763 0.4014 0.2847]
+ [0.     0.     0.     0.    ]
+ [0.     0.     0.     0.    ]
+ [0.5233 0.4566 0.7396 0.3707]
+ [0.717  0.8738 0.7646 0.6834]
+ [0.     0.     0.     0.    ]]
+```
+
+*(Các hàng toàn 0 là ô hố `5, 7, 11, 12` và ô đích `15`, vì episode kết thúc ngay khi vào các ô này.)*
 
 ## Trả lời câu hỏi
 ### Câu 2: So sánh công thức cập nhật của Q-learning và SARSA
@@ -36,5 +57,5 @@ SARSA là **on-policy**: chính sách dùng để đi (ε-greedy) cũng là chí
 **Ảnh hưởng tới chiến lược học:** SARSA tính cả rủi ro do chính việc khám phá gây ra, nên ô gần hố bị đánh giá thấp hơn và agent có xu hướng đi cẩn thận hơn. Q-learning học giá trị của đường đi tốt nhất, bỏ qua khả năng bước sau đi ngẫu nhiên. Khi ε giảm dần về gần 0, hai target gần nhau.
 
 ## Giới hạn
-- Chưa chạy trên Gymnasium thật nên chưa có số liệu.
+- Số liệu trên mới chạy cho 1 seed (seed 0) khi huấn luyện; việc đánh giá trên 5 seed và so sánh trực tiếp với Q-learning sẽ thực hiện ở lượt 5.
 - FrozenLake không phạt điểm khi rơi hố, nên khác biệt về độ an toàn có thể không rõ.
