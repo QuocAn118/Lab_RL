@@ -1,3 +1,4 @@
+"""Đánh giá policy đã học, so sánh Q-learning với SARSA trên map 4x4 và 8x8, kèm learning curve."""
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
