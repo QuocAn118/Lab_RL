@@ -49,7 +49,11 @@ def replay(log, alpha, gamma, stop_on_truncated=False):
 
 
 def test_update_matches_independent_replay():
-    """Q trả về phải khớp bản tính lại, kể cả ở bước bị hết giờ."""
+    """Q trả về phải khớp bản tính lại, kể cả ở bước bị hết giờ.
+
+    Input: không có (tự tạo map 4x4 không trơn giới hạn 8 bước, 5000 episode, ε = 1).
+    Output: không trả về; báo lỗi nếu Q lệch bản tính lại hoặc agent chưa từng tới đích.
+    """
     # Giới hạn 8 bước để có nhiều episode hết giờ
     env = Recorder(gym.make("FrozenLake-v1", map_name="4x4", is_slippery=False, max_episode_steps=8))
     Q, history = train_q_learning(env, np.ones(5000), 0.1, 0.99, seed=0)
@@ -61,7 +65,11 @@ def test_update_matches_independent_replay():
 
 
 def test_not_slippery_reaches_goal_in_six_steps():
-    """Băng không trơn: đi theo Q lớn nhất phải tới đích bằng đường ngắn nhất."""
+    """Băng không trơn: đi theo Q lớn nhất phải tới đích bằng đường ngắn nhất.
+
+    Input: không có (tự tạo map 4x4 không trơn, 3000 episode).
+    Output: không trả về; báo lỗi nếu sau đúng 6 bước agent không đứng ở ô đích.
+    """
     env = make_env("4x4", is_slippery=False)
     Q, _ = train_q_learning(env, epsilon_schedule(3000, 1.0, 0.01, 0.998), 0.1, 0.99, seed=0)
     state, _ = env.reset()
@@ -72,7 +80,11 @@ def test_not_slippery_reaches_goal_in_six_steps():
 
 
 def test_history_is_consistent():
-    """history đủ độ dài và không có episode nào vừa thắng vừa rơi hố."""
+    """history đủ độ dài và không có episode nào vừa thắng vừa rơi hố.
+
+    Input: không có (map 4x4 trơn, 300 episode, ε = 1).
+    Output: không trả về; báo lỗi nếu history sai độ dài, mâu thuẫn hoặc số bước ngoài 1..100.
+    """
     _, history = train_q_learning(make_env(), np.ones(300), 0.1, 0.99, seed=0)
     assert all(len(values) == 300 for values in history.values())
     assert not np.any(history["fell"] & (history["reward"] == 1))
@@ -81,7 +93,11 @@ def test_history_is_consistent():
 
 
 def test_same_seed_same_result():
-    """Cùng seed ra cùng Q, khác seed ra khác."""
+    """Cùng seed ra cùng Q, khác seed ra khác.
+
+    Input: không có (map 4x4 trơn, 1500 episode, seed 0, 0 và 1).
+    Output: không trả về; báo lỗi nếu hai lần seed 0 ra Q khác nhau, hoặc seed 1 ra Q giống seed 0.
+    """
     # ε thấp dần để cả nhánh khám phá và khai thác đều chạy
     epsilons = epsilon_schedule(1500, 1.0, 0.01, 0.998)
     first, second, other = (train_q_learning(make_env(), epsilons, 0.1, 0.99, seed)[0] for seed in (0, 0, 1))
@@ -93,14 +109,22 @@ def test_same_seed_same_result():
     ([], 0.1, 0.99), ([1.5], 0.1, 0.99), ([1.0], 0, 0.99), ([1.0], 1.1, 0.99), ([1.0], 0.1, -0.1), ([1.0], 0.1, 1.1),
 ])
 def test_invalid_parameters(epsilons, alpha, gamma):
-    """Tham số ngoài miền cho phép phải báo ValueError."""
+    """Tham số ngoài miền cho phép phải báo ValueError.
+
+    Input: epsilons rỗng hoặc ngoài [0, 1], alpha ngoài (0, 1], gamma ngoài [0, 1]; mỗi ca sai một tham số.
+    Output: không trả về; báo lỗi nếu train_q_learning không ném ValueError.
+    """
     with pytest.raises(ValueError):
         train_q_learning(make_env(), epsilons, alpha, gamma, seed=0)
 
 
 @pytest.mark.parametrize("map_name", ["4x4", "8x8"])
 def test_plots_create_png(map_name, tmp_path):
-    """Hai hàm vẽ ghi được file PNG với cả hai map, tự tạo thư mục."""
+    """Hai hàm vẽ ghi được file PNG với cả hai map, tự tạo thư mục.
+
+    Input: map_name là "4x4" hoặc "8x8"; tmp_path là thư mục tạm của pytest.
+    Output: không trả về; báo lỗi nếu thiếu file hoặc file không phải PNG.
+    """
     env = make_env(map_name)
     Q, history = train_q_learning(env, np.ones(20), 0.1, 0.99, seed=0)
     plot_convergence(history, tmp_path / "new" / "convergence.png")

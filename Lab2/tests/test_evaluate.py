@@ -22,7 +22,11 @@ def env():
 
 
 def test_evaluate_win(env):
-    """Kiểm tra policy chắc chắn tới đích sau sáu bước."""
+    """Kiểm tra policy chắc chắn tới đích sau sáu bước.
+
+    Input: env là môi trường 4x4 không trơn.
+    Output: không trả về; báo lỗi nếu không thắng mọi episode hoặc số bước khác 6.
+    """
 
     # Khởi tạo Q-table với 16 trạng thái và 4 hành động
     Q = np.zeros((16, 4))
@@ -46,7 +50,11 @@ def test_evaluate_win(env):
 
 
 def test_evaluate_fall(env):
-    """Kiểm tra policy chắc chắn rơi hố."""
+    """Kiểm tra policy chắc chắn rơi hố.
+
+    Input: env là môi trường 4x4 không trơn.
+    Output: không trả về; báo lỗi nếu có episode không rơi hố hoặc số bước khác 2.
+    """
 
     # Tạo policy đi theo đường 0 → 1 → 5
     Q = np.zeros((16, 4))
@@ -64,7 +72,11 @@ def test_evaluate_fall(env):
 
 
 def test_evaluate_timeout(env):
-    """Kiểm tra policy luôn đi trái dẫn tới hết giờ."""
+    """Kiểm tra policy luôn đi trái dẫn tới hết giờ.
+
+    Input: env là môi trường 4x4 không trơn.
+    Output: không trả về; báo lỗi nếu có episode không hết giờ hoặc không đi đủ số bước tối đa.
+    """
 
     # Gán action trái là hành động tốt nhất tại mọi state
     Q = np.zeros((16, 4))
@@ -81,7 +93,11 @@ def test_evaluate_timeout(env):
 
 
 def test_evaluate_rates_sum_to_one(env):
-    """Kiểm tra tổng ba tỉ lệ luôn bằng một."""
+    """Kiểm tra tổng ba tỉ lệ luôn bằng một.
+
+    Input: env là môi trường 4x4 không trơn.
+    Output: không trả về; báo lỗi nếu win + fall + timeout khác 1.
+    """
 
     # Dùng Q-table chưa học để có nhiều action hòa cực đại
     Q = np.zeros((16, 4))
@@ -96,7 +112,11 @@ def test_evaluate_rates_sum_to_one(env):
 
 
 def test_evaluate_does_not_modify_q(env):
-    """Kiểm tra đánh giá không làm thay đổi Q-table."""
+    """Kiểm tra đánh giá không làm thay đổi Q-table.
+
+    Input: env là môi trường 4x4 không trơn.
+    Output: không trả về; báo lỗi nếu có phần tử của Q bị đổi sau khi đánh giá.
+    """
 
     # Tạo Q-table và giữ bản sao trước khi đánh giá
     rng = np.random.default_rng(0)
@@ -111,7 +131,11 @@ def test_evaluate_does_not_modify_q(env):
 
 
 def test_evaluate_invalid_episodes(env):
-    """Kiểm tra episodes bằng 0 phải báo lỗi."""
+    """Kiểm tra episodes bằng 0 phải báo lỗi.
+
+    Input: env là môi trường 4x4 không trơn.
+    Output: không trả về; báo lỗi nếu evaluate không ném ValueError.
+    """
 
     # Chuẩn bị Q-table hợp lệ
     Q = np.zeros((16, 4))
@@ -123,7 +147,11 @@ def test_evaluate_invalid_episodes(env):
 
 @pytest.mark.parametrize("map_name", ["4x4", "8x8"])
 def test_optimal_win_rate_non_slippery(map_name):
-    """Kiểm tra mức trần bằng một khi băng không trơn."""
+    """Kiểm tra mức trần bằng một khi băng không trơn.
+
+    Input: map_name là "4x4" hoặc "8x8".
+    Output: không trả về; báo lỗi nếu mức trần khác 1.
+    """
 
     # Tạo môi trường tất định theo từng map
     environment = make_env(map_name, is_slippery=False)
@@ -144,7 +172,11 @@ def test_optimal_win_rate_non_slippery(map_name):
     ],
 )
 def test_optimal_win_rate_slippery(map_name, expected):
-    """Kiểm tra mức trần khi băng trơn trên hai map."""
+    """Kiểm tra mức trần khi băng trơn trên hai map.
+
+    Input: map_name và expected là mức trần gần đúng của map đó.
+    Output: không trả về; báo lỗi nếu mức trần lệch expected quá 0,01.
+    """
 
     # Tạo môi trường có xác suất trượt
     environment = make_env(map_name, is_slippery=True)
@@ -159,7 +191,11 @@ def test_optimal_win_rate_slippery(map_name, expected):
 
 
 def test_moving_average():
-    """Kiểm tra trung bình trượt bằng dữ liệu tính tay."""
+    """Kiểm tra trung bình trượt bằng dữ liệu tính tay.
+
+    Input: không có (mảng 1..5, cửa sổ 3).
+    Output: không trả về; báo lỗi nếu sai giá trị hoặc sai độ dài kết quả.
+    """
 
     # Mảng có trung bình từng cửa sổ ba phần tử là 2, 3, 4
     x = np.array([1, 2, 3, 4, 5])
@@ -173,7 +209,11 @@ def test_moving_average():
 
 
 def test_moving_average_invalid_window():
-    """Kiểm tra kích thước cửa sổ không hợp lệ."""
+    """Kiểm tra kích thước cửa sổ không hợp lệ.
+
+    Input: không có (mảng 3 phần tử, cửa sổ 4).
+    Output: không trả về; báo lỗi nếu moving_average không ném ValueError.
+    """
 
     # Xác nhận cửa sổ lớn hơn mảng sẽ báo lỗi
     with pytest.raises(ValueError):
@@ -181,7 +221,11 @@ def test_moving_average_invalid_window():
 
 
 def test_run_one_invalid_algorithm():
-    """Kiểm tra tên thuật toán không hợp lệ."""
+    """Kiểm tra tên thuật toán không hợp lệ.
+
+    Input: không có (tên thuật toán "invalid").
+    Output: không trả về; báo lỗi nếu run_one không ném ValueError.
+    """
 
     # Xác nhận hàm báo lỗi mà không bắt đầu huấn luyện
     with pytest.raises(ValueError):

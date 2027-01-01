@@ -4,10 +4,20 @@ import config
 
 
 def fake_run_many(jobs):
+    """Thay run_many thật để test không phải train.
+
+    Input: jobs là danh sách tuple (thuật toán, decay, seed).
+    Output: danh sách dict algo, decay, seed theo đúng thứ tự jobs.
+    """
     # Trả kết quả giả, không train thật
     return [{"algo": a, "decay": d, "seed": s} for a, d, s in jobs]
 
 def test_run_decay(monkeypatch):
+    """Kiểm tra run_decay tạo đủ nhóm và giữ đúng thứ tự seed.
+
+    Input: monkeypatch của pytest, dùng để thay run_many bằng hàm giả.
+    Output: không trả về; báo lỗi nếu thiếu nhóm, thiếu seed hoặc sai thứ tự.
+    """
     monkeypatch.setattr(evaluate, "run_many", fake_run_many)  # Thay run_many bằng hàm giả
 
     results = decay_experiment.run_decay([1, 2], [1, 2])  # 2 mức decay, 2 seed
@@ -26,6 +36,11 @@ def test_run_decay(monkeypatch):
 
 
 def test_plot_decay(monkeypatch, tmp_path):
+    """Kiểm tra plot_decay ghi được file hình.
+
+    Input: monkeypatch để thu nhỏ WINDOW; tmp_path là thư mục tạm của pytest.
+    Output: không trả về; báo lỗi nếu file PNG không được tạo.
+    """
     monkeypatch.setattr(config, "WINDOW", 2)  # Thu nhỏ cửa sổ cho vừa dữ liệu giả
 
     fake = {"history": {"reward": [0, 1, 1, 0]}}  # Kết quả giả của một seed

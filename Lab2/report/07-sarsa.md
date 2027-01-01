@@ -57,5 +57,5 @@ SARSA là **on-policy**: chính sách dùng để đi (ε-greedy) cũng là chí
 **Ảnh hưởng tới chiến lược học:** SARSA tính cả rủi ro do chính việc khám phá gây ra, nên ô gần hố bị đánh giá thấp hơn và agent có xu hướng đi cẩn thận hơn. Q-learning học giá trị của đường đi tốt nhất, bỏ qua khả năng bước sau đi ngẫu nhiên. Khi ε giảm dần về gần 0, hai target gần nhau.
 
 ## Giới hạn
-- Số liệu trên mới chạy cho 1 seed (seed 0) khi huấn luyện; việc đánh giá trên 5 seed và so sánh trực tiếp với Q-learning sẽ thực hiện ở lượt 5.
+- Số liệu trên chỉ là 1 seed (seed 0) khi huấn luyện; kết quả đánh giá trên 5 seed và so sánh với Q-learning nằm ở [08-evaluation.md](08-evaluation.md).
 - FrozenLake không phạt điểm khi rơi hố, nên khác biệt về độ an toàn có thể không rõ.
