@@ -6,21 +6,22 @@ import gymnasium as gym
 from config import MAPS
 
 
-def make_env(map_name="4x4", is_slippery=True):
+def make_env(map_name="4x4", is_slippery=True, render_mode=None):
     """Tạo môi trường FrozenLake theo tên map và trạng thái mặt băng trơn.
 
     Input:
         map_name (str): "4x4" (map chính) hoặc "8x8" (map phụ).
         is_slippery (bool): True nếu mặt băng trơn (ngẫu nhiên), False nếu tất định.
+        render_mode (str | None): None khi train; "rgb_array" để lấy ảnh bản đồ (demo.py).
     Output:
         gym.Env: Môi trường FrozenLake đã khởi tạo.
     """
     # Map 4x4 dùng FrozenLake-v1 (giới hạn mặc định 100 bước)
     if map_name == "4x4":
-        return gym.make("FrozenLake-v1", map_name="4x4", is_slippery=is_slippery)
+        return gym.make("FrozenLake-v1", map_name="4x4", is_slippery=is_slippery, render_mode=render_mode)
     # Map 8x8 phải dùng FrozenLake8x8-v1 để có đủ 200 bước (tránh bị giới hạn 100 bước của v1)
     if map_name == "8x8":
-        return gym.make("FrozenLake8x8-v1", is_slippery=is_slippery)
+        return gym.make("FrozenLake8x8-v1", is_slippery=is_slippery, render_mode=render_mode)
     # Báo lỗi sớm nếu truyền tên map không được hỗ trợ
     raise ValueError(f"Map không hợp lệ: {map_name!r}. Chỉ hỗ trợ {MAPS}.")
 
