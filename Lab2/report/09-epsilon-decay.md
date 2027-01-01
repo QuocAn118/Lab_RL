@@ -12,12 +12,12 @@ Môi trường FrozenLake `4x4`, `is_slippery=True`. Mỗi cấu hình train `20
 
 | Thuật toán | Decay | Train (500 episode) | Đánh giá (ε = 0) | 
 | --- | --- | --- | --- |
-| q_learning | decay=0.99 | train: 68.04% ± 3.17% | eval: 73.84% ± 1.07% |
-| q_learning | decay=0.9995 | train: 68.00% ± 1.21% | eval: 74.58% ± 1.14% |
-| q_learning | decay=0.9999 | train: 30.48% ± 2.94% | eval: 74.72% ± 1.06% |
-| sarsa | decay=0.99 | train: 56.76% ± 20.25% | eval: 63.94% ± 19.38% |
-| sarsa | decay=0.9995 | train: 67.64% ± 2.04% | eval: 74.32% ± 0.90% |
-| sarsa | decay=0.9999 | train: 30.36% ± 1.55% | eval: 61.58% ± 11.20% |
+| q_learning | 0.99 | 68.04% ± 3.17% | 73.84% ± 1.07% |
+| q_learning | 0.9995 | 68.00% ± 1.21% | 74.58% ± 1.14% |
+| q_learning | 0.9999 | 30.48% ± 2.94% | 74.72% ± 1.06% |
+| sarsa | 0.99 | 56.76% ± 20.25% | 63.94% ± 19.38% |
+| sarsa | 0.9995 | 67.64% ± 2.04% | 74.32% ± 0.90% |
+| sarsa | 0.9999 | 30.36% ± 1.55% | 61.58% ± 11.20% |
 
 ## Trả lời câu hỏi
 ### Câu 1. Decay ảnh hưởng thế nào tới tốc độ học và tỉ lệ thắng cuối cùng?
@@ -65,7 +65,7 @@ Vì SARSA dùng hành động thực tế được chọn để cập nhật Q-t
 
 **Lưu ý.** Kết quả SARSA dao động lớn (±19,38% và ±11,20%), và chỉ có 5 seed nên chưa thể kết luận chắc chắn Q-learning luôn tốt hơn SARSA trong mọi trường hợp
 
-### Câu 3. Đồ thị tổng reward dao động mạnh, không tăng theo thời gian. Nêu ba nguyên nhân có thể và cách khắc phục
+### Câu 5 của đề. Đồ thị tổng reward dao động mạnh, không tăng theo thời gian. Nêu ba nguyên nhân có thể và cách khắc phục
 
 Có ba nguyên nhân chính có thể dẫn đến hiện tượng tổng reward dao động mạnh hoặc không có xu hướng tăng theo thời gian:
 
@@ -87,7 +87,7 @@ Learning rate quá lớn có thể khiến Q-value thay đổi mạnh sau mỗi 
 
 Trong thí nghiệm, FrozenLake được thiết lập `is_slippery=True`. Vì vậy, hành động của agent không phải lúc nào cũng đưa nó đến trạng thái dự kiến. Sự ngẫu nhiên này có thể khiến agent nhận kết quả khác nhau giữa các episode, làm learning curve khó ổn định hơn.
 
-Kết quả SARSA với `decay = 0.99` có train win rate là `56.76% ± 20.25%` và evaluation win rate là `63.94% ± 19.38%`. Độ lệch chuẩn lớn cho thấy kết quả giữa 5 lần chạy với các seed khác nhau có sự khác biệt đáng kể.
+Ngay cả khi đánh giá với `ε = 0`, mức `decay = 0,9995` của hai thuật toán cũng chỉ thắng khoảng `74%`. Điều này phù hợp với ảnh hưởng của môi trường trơn, tuy nhiên thí nghiệm chưa chạy `is_slippery=False` nên chưa tách được nguyên nhân này
 
 **Cách khắc phục:** Tăng số lượng seed để đánh giá đáng tin cậy hơn, sử dụng trung bình trượt (Moving Average) để quan sát xu hướng học và có thể so sánh với môi trường `is_slippery=False` để đánh giá ảnh hưởng của tính ngẫu nhiên.
 
