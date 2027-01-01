@@ -13,14 +13,15 @@ imageio_ffmpeg = pytest.importorskip("imageio_ffmpeg")  # Cần để ghi MP4
 
 def shortest_path_q():
     """Output: bảng Q đặt tay, đi đúng 6 bước tới đích trên map 4x4 không trơn."""
-    Q = np.zeros((16, 4))
-    for state, action in {0: 1, 4: 1, 8: 2, 9: 1, 13: 2, 14: 2}.items():
+    Q = np.zeros((16, 4))  # 16 ô, 4 hướng, ban đầu chưa biết gì
+    for state, action in {0: 1, 4: 1, 8: 2, 9: 1, 13: 2, 14: 2}.items():  # {ô: hướng đi}, 1 là xuống, 2 là phải
         Q[state, action] = 1  # Hành động đúng có Q cao nhất
     return Q
 
 
 def test_play_counts_steps_and_wins():
     """Đường đi 6 bước thì trạng thái cuối phải ghi bước 6, thắng đủ 2 ván."""
+    # Lấy hết khung hình của 2 ván, khung cuối chứa tổng kết
     frames = list(demo.play(shortest_path_q(), 0.0, "4x4", False, episodes=2, hold=1))
     _, status, result = frames[-1]
     assert result == "TỚI ĐÍCH"
@@ -33,9 +34,11 @@ def test_play_marks_the_hole():
     """Rơi hố ở ô 5 (hàng 1, cột 1) thì đúng ô đó được viền đỏ, ô bên cạnh thì không."""
     Q = np.zeros((16, 4))
     Q[0, 2] = Q[1, 1] = 1  # Đi phải rồi đi xuống là rơi vào hố ở ô 5
+    # Khung cuối là lúc vừa rơi hố
     board, status, result = list(demo.play(Q, 0.0, "4x4", False, episodes=1, hold=1))[-1]
-    cell = len(board) // 4
+    cell = len(board) // 4  # Cạnh một ô tính bằng pixel
     assert result == "RƠI HỐ" and "Rơi hố 1" in status
+    # Góc trên trái của ô 5 phải có màu đỏ, góc của ô 6 bên cạnh thì không
     assert tuple(board[cell, cell]) == (185, 28, 28)
     assert tuple(board[cell, 2 * cell]) != (185, 28, 28)
 
@@ -43,20 +46,24 @@ def test_play_marks_the_hole():
 def test_play_shows_the_evaluation_episodes():
     """Các ván trên video phải trùng với các ván đầu của evaluate, không phải ván được chọn riêng."""
     Q, episodes = shortest_path_q(), 20
+    # Kết quả chuẩn lấy từ evaluate với cùng seed đánh giá
     env = make_env("4x4", is_slippery=True)
     expected = evaluate(Q, env, episodes, config.SEEDS[0] + 1000)
     env.close()
+    # Dòng trạng thái ở khung cuối của video
     status = list(demo.play(Q, 0.0, "4x4", True, episodes, hold=1))[-1][1]
+    # Đổi tỉ lệ của evaluate thành số ván để so với bộ đếm trên video
     wins, falls, timeouts = (round(expected[key] * episodes) for key in ("win", "fall", "timeout"))
     assert f"Thắng {wins}   Rơi hố {falls}   Hết giờ {timeouts}" in status
 
 
 def test_make_video_writes_mp4(tmp_path):
     """Quay hai cảnh ngắn và đọc lại được file MP4 đúng kích thước."""
+    # Hai bên dùng chung bảng Q đặt tay để khỏi phải train
     policies = {("4x4", False): {"Q-learning": shortest_path_q(), "SARSA": shortest_path_q()}}
-    scene = ("4x4", False, 1, 1, "Cảnh thử", "Ghi chú")
+    scene = ("4x4", False, 1, 1, "Cảnh thử", "Ghi chú")  # 1 ván, mỗi bước 1 khung hình cho nhanh
     path = tmp_path / "demo.mp4"  # Lưu vào thư mục tạm, không đè video thật
-    demo.make_video(policies, path, [scene, scene])
-    reader = imageio_ffmpeg.read_frames(str(path))
+    demo.make_video(policies, path, [scene, scene])  # Cảnh đầu là agent chưa học, cảnh sau chia đôi màn hình
+    reader = imageio_ffmpeg.read_frames(str(path))  # Đọc lại file vừa ghi, phần tử đầu là thông tin video
     assert next(reader)["size"] == demo.SIZE
     reader.close()

@@ -69,6 +69,22 @@ Số trong mỗi ô là max Q, mũi tên là hành động tốt nhất. Ô càn
 
 Có những mũi tên trông như đi sai, ví dụ ở START agent đi **trái**, vào tường. Đó là do băng trơn: mỗi hành động chỉ có 1/3 khả năng đi đúng hướng, 2/3 còn lại trượt sang hai hướng vuông góc. Đi trái ở cột đầu thì chỉ có thể đứng yên, lên hoặc xuống, không bao giờ trượt sang hố ở ô 5. Agent chấp nhận đi lâu hơn (trung bình hơn 40 bước) để tránh hố.
 
+### Kiểm tra trên map 8x8 không trơn
+Video demo [demo.mp4](../results/demo.mp4) có một cảnh trên map 8x8 không trơn, nên cấu hình chính được chạy thử trước trên map này với 5 seed, cho cả hai thuật toán:
+
+| | Q-learning | SARSA |
+| --- | --- | --- |
+| Tỉ lệ thắng khi đánh giá (ε = 0, 1.000 episode mỗi seed) | 100% ở cả 5 seed | 100% ở cả 5 seed |
+| Số bước | 14 | 14 |
+
+14 bước là đường ngắn nhất (7 bước xuống và 7 bước sang phải). Kết quả này chỉ cho thấy cả hai cùng giải được map khi băng không trơn, không cho thấy bên nào tốt hơn.
+
+Chạy lại trong thư mục `Lab2/src/` (29 giây trên máy Mac của An, máy khác có thể lâu hơn):
+
+```bash
+python -c "from evaluate import run_one; [print(a, s, run_one(a, 0.9995, s, '8x8', False)['eval']) for a in ('q_learning', 'sarsa') for s in range(5)]"
+```
+
 ### Kiểm thử
 12 test của phần này đều đạt. Các test chính:
 - Q trả về khớp với bản tính lại độc lập từ nhật ký từng bước, kể cả ở những bước hết giờ.
@@ -99,5 +115,5 @@ Trong code, điều này nằm ở hai dòng: `action = epsilon_greedy(...)` ch�
 
 ## Giới hạn
 - Số liệu trên là của một seed. So sánh 5 seed, tỉ lệ thắng khi đánh giá và so với SARSA nằm ở báo cáo `08`.
-- Chưa chạy map 8x8 bằng code này ngoài test ngắn; kết quả 8x8 có ở lượt 5 và lượt 7.
+- Map 8x8 ở đây chỉ chạy khi băng không trơn; kết quả 8x8 băng trơn nằm ở báo cáo `08`.
 - α cố định nên Q-table còn dao động, như đã nói ở phần hội tụ.

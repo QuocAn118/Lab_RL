@@ -42,16 +42,16 @@ def play(Q, epsilon, map_name, is_slippery, episodes, hold):
         số ván; hold là số khung hình cho mỗi bước.
     Output: generator các tuple (ảnh bản đồ, dòng trạng thái, kết quả ván hoặc "").
     """
-    env = make_env(map_name, is_slippery, render_mode="rgb_array")
+    env = make_env(map_name, is_slippery, render_mode="rgb_array")  # Bật chế độ trả ảnh để lấy khung hình
     # Dùng rng và cách đặt seed giống evaluate.evaluate để ra đúng các ván đánh giá đầu tiên
     rng = np.random.default_rng(PLAY_SEED)
-    wins = falls = timeouts = 0
+    wins = falls = timeouts = 0  # Bộ đếm kết quả qua các ván, hiện dưới bản đồ
     try:
-        for episode in range(episodes):
+        for episode in range(episodes):  # Chơi lần lượt từng ván
             # Chỉ đặt seed ở ván đầu, đặt lại mỗi ván sẽ lặp cùng một chuỗi trượt
             state, _ = env.reset(seed=PLAY_SEED if episode == 0 else None)
-            steps, result = 0, ""
-            while True:
+            steps, result = 0, ""  # Ván mới: đếm bước lại từ 0, chưa có kết quả
+            while True:  # Mỗi vòng quay một bước, dừng khi đã quay xong kết quả ván
                 status = f"Ván {episode + 1}/{episodes}   Bước {steps}   Thắng {wins}   Rơi hố {falls}   Hết giờ {timeouts}"
                 # Ván vừa xong thì dừng hình 1 giây để người xem kịp đọc kết quả
                 frames = FPS if result else hold
@@ -66,10 +66,10 @@ def play(Q, epsilon, map_name, is_slippery, episodes, hold):
                     tile[:edge] = tile[-edge:] = tile[:, :edge] = tile[:, -edge:] = (185, 28, 28)
                 yield from [(board, status, result)] * frames
                 if result:
-                    break
-                action = epsilon_greedy(Q, state, epsilon, rng)
-                state, reward, terminated, truncated, _ = env.step(action)
-                steps += 1
+                    break  # Đã chiếu kết quả xong thì sang ván kế tiếp
+                action = epsilon_greedy(Q, state, epsilon, rng)  # Chọn hành động từ Q, hoặc ngẫu nhiên nếu epsilon = 1
+                state, reward, terminated, truncated, _ = env.step(action)  # Đi một bước, băng trơn có thể làm lệch hướng
+                steps += 1  # Đếm bước để hiện lên màn hình
                 # Phân loại kết quả giống evaluate.evaluate, rồi cộng vào bộ đếm
                 if terminated and reward > 0:
                     result, wins = "TỚI ĐÍCH", wins + 1
@@ -94,7 +94,7 @@ def draw_card(title, note):
     """Input: tiêu đề, dòng giải thích. Output: ảnh PIL mở đầu mỗi cảnh."""
     from PIL import Image, ImageDraw
 
-    image = Image.new("RGB", SIZE, "#111827")
+    image = Image.new("RGB", SIZE, "#111827")  # Nền tối để phân biệt thẻ mở đầu với cảnh chơi
     draw = ImageDraw.Draw(image)
     # anchor="mm" đặt tâm dòng chữ vào đúng toạ độ
     draw.text((SIZE[0] // 2, 320), title, fill="white", font=_font(44, "bold"), anchor="mm")
@@ -111,13 +111,15 @@ def draw_scene(title, panels, rates):
     """
     from PIL import Image, ImageDraw
 
-    image = Image.new("RGB", SIZE, "white")
+    image = Image.new("RGB", SIZE, "white")  # Nền trắng cho cảnh chơi
     draw = ImageDraw.Draw(image)
+    # Tiêu đề cảnh ở giữa, trên cùng
     draw.text((SIZE[0] // 2, 28), title, fill="#111827", font=_font(26, "bold"), anchor="mm")
     for i, (name, (board, status, result)) in enumerate(panels.items()):
         # Chia đều chiều ngang cho các agent, center là giữa phần của agent này
         center = SIZE[0] * (2 * i + 1) // (2 * len(panels))
         left, top = center - BOARD // 2, 92
+        # Tên agent nằm ngay trên bản đồ, dùng màu riêng của từng thuật toán
         draw.text((center, 70), name, fill=COLORS[name], font=_font(24, "bold"), anchor="mm")
         if result:
             # Xanh khi tới đích, đỏ khi thua; đặt cạnh tên và viền bản đồ để không che agent
@@ -125,12 +127,14 @@ def draw_scene(title, panels, rates):
             draw.rectangle([left - 6, top - 6, left + BOARD + 5, top + BOARD + 5], fill=color)
             draw.rectangle([left + BOARD - 125, 54, left + BOARD + 5, 86], fill=color)
             draw.text((left + BOARD - 60, 70), result, fill="white", font=_font(18, "bold"), anchor="mm")
+        # Phóng bản đồ về cùng cỡ để 4x4 và 8x8 chiếm chỗ như nhau, rồi ghi trạng thái bên dưới
         image.paste(Image.fromarray(board).resize((BOARD, BOARD)), (left, top))
         draw.text((center, top + BOARD + 26), status, fill="#111827", font=_font(20), anchor="mm")
         if name in rates:
             # Vài ván trên video thì hên xui, nên ghi kèm tỉ lệ đo được trên nhiều ván
             draw.text((center, top + BOARD + 60), f"5 seed x 1.000 ván: thắng {rates[name]}",
                       fill=COLORS[name], font=_font(20, "bold"), anchor="mm")
+    # Ghi seed ở chân hình để người xem biết hai bên cùng điều kiện và chạy lại được
     draw.text((SIZE[0] // 2, 698), f"Hai bên cùng seed train {TRAIN_SEED}, cùng seed chơi {PLAY_SEED}"
               if len(panels) > 1 else f"Seed chơi {PLAY_SEED}", fill="#6b7280", font=_font(15), anchor="mm")
     return image
@@ -144,9 +148,10 @@ def make_video(policies, path, scenes=SCENES):
     """
     import imageio_ffmpeg
 
+    # Tạo thư mục results/ nếu chưa có
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    writer = imageio_ffmpeg.write_frames(str(path), SIZE, fps=FPS)
+    writer = imageio_ffmpeg.write_frames(str(path), SIZE, fps=FPS)  # Mở file MP4, nhận từng khung hình RGB
     writer.send(None)  # Khởi động generator của imageio_ffmpeg trước khi gửi khung hình
     try:
         for number, (map_name, is_slippery, episodes, hold, title, note) in enumerate(scenes):
@@ -155,12 +160,15 @@ def make_video(policies, path, scenes=SCENES):
             for _ in range(3 * FPS):
                 writer.send(card)
 
+            # Lấy Q của đúng map và loại băng; epsilon = 0 để chỉ dùng những gì đã học
             agents, epsilon = policies[map_name, is_slippery], 0.0
             if number == 0:
                 # Q toàn 0 và epsilon = 1 nghĩa là chưa học gì, mọi bước đều ngẫu nhiên
                 agents, epsilon = {"Agent chưa học": np.zeros_like(next(iter(agents.values())))}, 1.0
+            # Chỉ cảnh băng trơn của agent đã học mới cần tỉ lệ thắng, băng không trơn luôn thắng
             rates = RATES[map_name] if is_slippery and number > 0 else {}
 
+            # Mỗi agent một luồng khung hình riêng, chạy song song trên màn hình
             streams = [play(Q, epsilon, map_name, is_slippery, episodes, hold) for Q in agents.values()]
             last, drawn, data = [None] * len(streams), None, None
             for current in zip_longest(*streams):
@@ -169,7 +177,7 @@ def make_video(policies, path, scenes=SCENES):
                 # Khung hình lặp lại thì gửi luôn bản đã vẽ cho nhanh
                 if drawn is None or any(new is not old for new, old in zip(last, drawn)):
                     drawn, data = last, draw_scene(title, dict(zip(agents, last)), rates).tobytes()
-                writer.send(data)
+                writer.send(data)  # Ghi một khung hình vào video
             # Dừng ở khung cuối thêm 2 giây để đọc tổng kết của cảnh
             for _ in range(2 * FPS):
                 writer.send(data)
@@ -188,6 +196,7 @@ def main():
         # Gom Q theo (map, băng trơn) để mỗi cảnh lấy đúng cặp cần so sánh
         policies.setdefault(job[3:], {})[NAMES[job[0]]] = run["Q"]
 
+    # Lưu vào Lab2/results dù chạy lệnh từ thư mục nào
     path = Path(__file__).resolve().parents[1] / "results" / "demo.mp4"
     print("Đang quay video...")
     make_video(policies, path)
@@ -196,5 +205,5 @@ def main():
 
 # Bảo vệ khối chạy chính để multiprocessing hoạt động trên Windows
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")  # Để Windows in được tiếng Việt
     main()
