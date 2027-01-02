@@ -124,6 +124,7 @@ def save_comparison_gif(agents, bins, out_path, eval_seed=1_000_000, action_seed
     - fps: tốc độ phát của GIF (khung/giây).
     Output: dict {tên agent: reward cuối cùng}.
     """
+    from matplotlib import font_manager
     from PIL import Image, ImageDraw, ImageFont
 
     panel_w, panel_h = 360, 240
@@ -132,12 +133,13 @@ def save_comparison_gif(agents, bins, out_path, eval_seed=1_000_000, action_seed
     canvas_w = len(agents) * panel_w + (len(agents) - 1) * gap
     canvas_h = panel_h + header_h
 
-    try:
-        font_title = ImageFont.truetype("arialbd.ttf", 15)
-        font_sub = ImageFont.truetype("arial.ttf", 13)
-    except OSError:
-        font_title = ImageFont.load_default()
-        font_sub = ImageFont.load_default()
+    # Dùng font DejaVu Sans đi kèm matplotlib để hiển thị đúng tiếng Việt trên cả Windows và macOS
+    bold_font_path = font_manager.findfont(
+        font_manager.FontProperties(family="DejaVu Sans", weight="bold")
+    )
+    regular_font_path = font_manager.findfont("DejaVu Sans")
+    font_title = ImageFont.truetype(bold_font_path, 14)
+    font_sub = ImageFont.truetype(regular_font_path, 12)
 
     envs = []
     obs_list = []
@@ -159,6 +161,10 @@ def save_comparison_gif(agents, bins, out_path, eval_seed=1_000_000, action_seed
     frames = []
     step_idx = 0
 
+    def status_label(steps):
+        """Trả nhãn kết thúc phù hợp: đủ 500 bước là thành công, ít hơn là bị đổ."""
+        return f"Đủ {steps} bước" if steps >= 500 else f"Đổ sau {steps} bước"
+
     def compose_frame():
         canvas = Image.new("RGB", (canvas_w, canvas_h), (242, 244, 248))
         draw = ImageDraw.Draw(canvas)
@@ -167,8 +173,8 @@ def save_comparison_gif(agents, bins, out_path, eval_seed=1_000_000, action_seed
             bar_color = colors[i % len(colors)]
             draw.rectangle([x, 0, x + panel_w - 1, header_h - 1], fill=bar_color)
             draw.text((x + 10, 6), label, fill=(255, 255, 255), font=font_title)
-            status = f"Xong: {steps_list[i]} bước" if done_list[i] else f"Đang chạy: {steps_list[i]} bước"
-            draw.text((x + 10, 24), status, fill=(245, 245, 245), font=font_sub)
+            status = status_label(steps_list[i]) if done_list[i] else f"Đang chạy: {steps_list[i]} bước"
+            draw.text((x + 10, 25), status, fill=(245, 245, 245), font=font_sub)
 
             panel = last_frames[i].copy()
             if done_list[i]:
@@ -176,7 +182,7 @@ def save_comparison_gif(agents, bins, out_path, eval_seed=1_000_000, action_seed
                 overlay = Image.new("RGB", (panel_w, panel_h), (255, 255, 255))
                 panel = Image.blend(panel, overlay, alpha=0.45)
                 pd = ImageDraw.Draw(panel)
-                msg = f"XONG: {steps_list[i]} bước"
+                msg = status_label(steps_list[i])
                 bbox = pd.textbbox((0, 0), msg, font=font_title)
                 tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
                 bx = (panel_w - tw) // 2
@@ -241,7 +247,12 @@ def main():
     parser.add_argument("--seed", type=int, default=0, help="Seed dựng model (mặc định: 0)")
     parser.add_argument("--eval-seed", type=int, default=1_000_000, help="Seed episode xuất GIF (mặc định: 1000000)")
     parser.add_argument("--delay", type=float, default=0.02, help="Độ trễ mỗi bước khi mở cửa sổ (giây)")
-    parser.add_argument("--wobble", type=float, default=0.0, help="Độ mạnh gió đẩy (rad/s) khi mở cửa sổ; 0 = vật lý chuẩn")
+    parser.add_argument(
+        "--wobble",
+        type=float,
+        default=0.0,
+        help="Độ mạnh gió đẩy (rad/s) khi mở cửa sổ; chỉ đẩy VI và PI, không đẩy Random (0 = vật lý chuẩn)",
+    )
     parser.add_argument("--save-gif", type=str, default=None, help="Đường dẫn xuất GIF so sánh 3 agent cạnh nhau")
     args = parser.parse_args()
 
