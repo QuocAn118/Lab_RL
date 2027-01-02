@@ -12,7 +12,7 @@ Làm theo lượt: người trước bàn giao xong thì người sau mới bắ
 | 4 | Phạm Hải Đăng | `src/sarsa.py`, test, `report/07-sarsa.md` | `env_info`, `policy` | như lượt 3, target dùng đúng a' được chọn | Xong |
 | 5 | Huỳnh Công Xuân Bảo | `src/evaluate.py`, test, biểu đồ 4 và 7, `report/08-evaluation.md` | `q_learning`, `sarsa` | ba tỉ lệ cộng lại bằng 1; tỉ lệ thắng trên 4x4 ≥ 70% ở cấu hình chính | Xong |
 | 6 | Nguyễn Thị Vân Anh | `src/decay_experiment.py`, test, biểu đồ 5, `report/09-epsilon-decay.md` | `evaluate` | đủ 3 mức decay × 2 thuật toán × 5 seed | Xong |
-| 7 | Nguyễn Hoàng Đăng | `src/safety.py`, `src/main.py`, test, `results/`, biểu đồ 6, `report/10-safety-analysis.md` | tất cả module trên | `python src/main.py` chạy hết và ghi `results/` | Chưa làm |
+| 7 | Nguyễn Hoàng Đăng | `src/safety.py`, `src/main.py`, test, `results/`, biểu đồ 6, `report/10-safety-analysis.md` | tất cả module trên | `python src/main.py` chạy hết và ghi `results/` | Xong |
 | Ngoài lượt | Nguyễn Quốc An | `src/demo.py`, test, `results/demo.mp4` | `env_info`, `policy`, `evaluate` | các ván trên video trùng với các ván đầu của `evaluate` | Xong |
 
 ## Sau lượt 7
