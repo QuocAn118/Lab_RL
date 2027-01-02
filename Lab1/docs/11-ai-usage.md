@@ -4,7 +4,7 @@ Ai dùng AI thì tự điền dòng của mình. Không dùng thì ghi "Không d
 
 | Người | Công cụ | Mục đích | AI hỗ trợ | Phần mình làm |
 | --- | --- | --- | --- | --- |
-| Nguyễn Quốc An | Claude Code (Claude Sonnet 5.5, Claude Opus 5.5) | Tài liệu chung, hướng dẫn nhóm, phần môi trường (lượt 1) | Soạn `00`–`03`, các file hướng dẫn `04`–`10`; viết `env_info.py`, test và nháp báo cáo `04-environment.md` | Đưa yêu cầu, quyết định phạm vi, cấu trúc, phân công, quy trình; duyệt |
+| Nguyễn Quốc An | Claude Code (Claude Sonnet 5.5, Claude Opus 5.5, Claude Opus 5.6) | Tài liệu chung, hướng dẫn nhóm, phần môi trường (lượt 1); gộp báo cáo | Soạn `00`–`03`, các file hướng dẫn `04`–`10`; viết `env_info.py`, test và nháp báo cáo `04-environment.md`; soát số liệu báo cáo `04`–`10` và ghép thành `BAO-CAO-LAB1.md` | Đưa yêu cầu, quyết định phạm vi, cấu trúc, phân công, quy trình; duyệt |
 | Nguyễn Thị Vân Anh | Claude Code (Claude Sonnet 5.5)|Hỗ trợ phân tích yêu cầu, triển khai Random Agent và kiểm thử (Lượt 2) | Giải thích khái niệm, gợi ý cấu trúc file, chức năng các hàm của `src/random_agent.py`, `tests/test_random_agent.py`, `report/05-random-agent.md` | Chạy code và 5 test, kiểm tra kết quả, đối chiếu biểu đồ và hoàn thành báo cáo |
 | Nguyễn Thanh Bình | OpenAI Codex | Hỗ trợ lượt 3 và bổ sung kết quả số bins sau lượt 7 | Viết/rút gọn code, test, báo cáo; kiểm thử; đọc `results.json`, kiểm tra đủ cấu hình, tạo `reward_by_bins.png`, tổng hợp số liệu và nhận xét vào báo cáo 06 | Cung cấp yêu cầu và phạm vi phần Bình |
 | Huỳnh Công Xuân Bảo | OpenAI Codex | Hỗ trợ triển khai Transition Model (lượt 4) | Hướng dẫn viết code, giải thích thuật toán, kiểm thử và soạn báo cáo | Triển khai code trên máy cá nhân, sửa lỗi, chạy kiểm thử và đối chiếu kết quả |

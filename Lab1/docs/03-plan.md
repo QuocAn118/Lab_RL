@@ -25,7 +25,7 @@ Các thí nghiệm cần đủ mọi module nên phần số liệu được b�
 
 Riêng Hồ Hữu An trả lời câu "phương pháp nào hội tụ nhanh hơn" sau lượt 6, bằng số liệu của Nguyễn Hoàng Đăng.
 
-Cuối cùng Nguyễn Quốc An gộp các file trong `report/` theo thứ tự số và kiểm tra lại toàn bộ.
+Cuối cùng Nguyễn Quốc An gộp các file trong `report/` theo thứ tự số và kiểm tra lại toàn bộ. **Đã xong:** bản gộp là [BAO-CAO-LAB1.md](../report/BAO-CAO-LAB1.md). Khi sửa file báo cáo nào thì sửa cả bản gộp.
 
 ## Điều kiện bàn giao (mọi lượt)
 1. Test của phần mình chạy đạt.

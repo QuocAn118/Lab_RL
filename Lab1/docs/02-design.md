@@ -20,7 +20,7 @@ Lab1/
   results/               # results.json, biểu đồ, demo_cartpole.gif
   docs/                  # 00-README, 01-define, 02-design, 03-plan,
                          # 04..10: hướng dẫn từng thành viên, 11-ai-usage
-  report/                # 04..10: mỗi thành viên một file báo cáo
+  report/                # 04..10: mỗi thành viên một file báo cáo; BAO-CAO-LAB1.md: bản gộp
 ```
 
 ### Models (dữ liệu)
