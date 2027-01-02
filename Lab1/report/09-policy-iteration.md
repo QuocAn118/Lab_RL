@@ -58,6 +58,6 @@ Tùy tiêu chí tài nguyên xét đến:
 ## Giới hạn
 
 - Thời gian chỉ đo trên một máy (8 lần xen kẽ, trung vị kèm khoảng `min–max` trên `results/vi_vs_pi_cost.png`). Thời gian phụ thuộc phần cứng nên không kết luận PI luôn nhanh hơn; số lượt quét mới là chỉ số ổn định để so sánh.
-- Số liệu mới đo trên **1 cấu hình và 1 seed** (`10 bins`, `10.000 episodes`, `seed = 0`), chưa lấy trung bình nhiều seed (việc so sánh đầy đủ trên 5 seed sẽ thực hiện ở lượt 7).
+- Số liệu mới đo trên **1 cấu hình và 1 seed** (`10 bins`, `10.000 episodes`, `seed = 0`), chưa lấy trung bình nhiều seed (so sánh trên 5 seed xem [báo cáo 10](10-evaluation-analysis.md)).
 - Thời gian chạy phụ thuộc phần cứng và cách vector hóa; nếu thay Policy Evaluation lặp bằng giải hệ tuyến tính trực tiếp (hoặc Modified Policy Iteration với số lượt quét đánh giá giới hạn), chi phí và sự tương quan VI/PI sẽ khác.
-- Model được thu bằng Random Agent nên độ phủ thấp (`680/10.000` state được quan sát); hiệu quả thực tế của policy trên môi trường `CartPole-v1` thật sẽ được đánh giá ở lượt 7.
+- Model được thu bằng Random Agent nên độ phủ thấp (`680/10.000` state được quan sát); hiệu quả thực tế của policy trên môi trường `CartPole-v1` thật được đánh giá ở [báo cáo 10](10-evaluation-analysis.md).

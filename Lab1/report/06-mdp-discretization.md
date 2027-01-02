@@ -128,4 +128,4 @@ Bảng V/policy có kích thước $O(b^4)$, các bảng theo `(s,a)` có kích 
 - Samples chỉ do Random Agent thu, nên nhiều vùng state/action vẫn chưa được thấy, nhất là khi lưới mịn. Số liệu reward và độ phủ gợi ý ảnh hưởng của lượng dữ liệu nhưng không tách riêng được mọi nguyên nhân gây chênh lệch.
 - Chỉ khảo sát 5/10/15 bins, bốn mức episodes và năm seed thu samples; các policy dùng chung 100 seed reset để đánh giá. Std trong bảng mô tả biến động giữa năm seed thu mẫu, không phải sai số chuẩn hay bằng chứng về ý nghĩa thống kê.
 - Số liệu và thời gian lấy từ file kết quả lượt 7, không chạy lại thí nghiệm. Thời gian VI phụ thuộc máy thực hiện; chưa đo chi phí bộ nhớ thực tế hay tổng thời gian toàn pipeline cho từng mức bins.
-- AI hỗ trợ code, test và bản báo cáo này; đã ghi trong [11-ai-usage.md](../docs/11-ai-usage.md). Thành viên cần tự đọc, kiểm tra và giải thích được nội dung trước khi nộp.
+- AI hỗ trợ code, test và bản báo cáo này; đã ghi trong [11-ai-usage.md](../docs/11-ai-usage.md).

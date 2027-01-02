@@ -67,6 +67,7 @@ Nhìn chung, việc tăng lượng samples giúp mở rộng độ
 bao phủ và cải thiện hiệu quả policy. Tuy nhiên,
 chất lượng model còn phụ thuộc vào sự phân bố
 của dữ liệu thu thập được.
+
 ## Trả lời câu hỏi
 
 ### 1. Cần bao nhiêu samples để ước lượng tốt?
