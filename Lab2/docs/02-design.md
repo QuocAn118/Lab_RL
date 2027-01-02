@@ -15,8 +15,9 @@ Lab2/
     decay_experiment.py  # thí nghiệm epsilon decay
     safety.py            # tỉ lệ rơi hố
     main.py              # chạy toàn bộ thí nghiệm, ghi results/
+    demo.py              # quay video demo (chạy riêng, main.py không gọi)
   tests/                 # test_<module>.py
-  results/               # results.json, biểu đồ
+  results/               # results.json, biểu đồ, demo.mp4
   docs/                  # 00-README, 01-define, 02-design, 03-plan,
                          # 04..10: hướng dẫn từng thành viên, 11-ai-usage
   report/                # 04..10: mỗi thành viên một file báo cáo
@@ -61,7 +62,7 @@ History -> learning curve, decay, safety -> results/ -> report/
 ### Interfaces
 | Hàm | Input → Output |
 | --- | --- |
-| `env_info.make_env(map_name="4x4", is_slippery=True)` | → môi trường FrozenLake |
+| `env_info.make_env(map_name="4x4", is_slippery=True, render_mode=None)` | → môi trường FrozenLake; `render_mode="rgb_array"` chỉ dùng khi quay video |
 | `env_info.get_env_info(map_name="4x4", is_slippery=True)` | → dict thông số |
 | `policy.epsilon_greedy(Q, state, epsilon, rng)` | → action (int) |
 | `policy.epsilon_schedule(episodes, start, end, decay)` | → mảng ε của từng episode |
@@ -81,6 +82,8 @@ History -> learning curve, decay, safety -> results/ -> report/
 | `decay_experiment.plot_decay(results, path)` | → file PNG |
 | `safety.fall_rates(history, last)` | → dict `all` (cả quá trình train), `last` (`last` episode cuối) |
 | `safety.plot_safety(rates, path)` | → file PNG |
+| `demo.play(Q, epsilon, map_name, is_slippery, episodes, hold)` | → từng khung hình (ảnh bản đồ, trạng thái, kết quả); chơi đúng các ván đánh giá đầu tiên của `evaluate` |
+| `demo.make_video(policies, path, scenes)` | dict (map, băng trơn) → {tên agent: Q}; danh sách cảnh → file MP4 |
 
 Số episode train bằng độ dài mảng `epsilons`. Tham số không hợp lệ (số episode < 1, ε ngoài [0, 1], `alpha` ngoài (0, 1], `gamma` ngoài [0, 1], tên map hoặc tên thuật toán lạ) thì báo `ValueError`.
 

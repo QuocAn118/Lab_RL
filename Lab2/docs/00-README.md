@@ -19,6 +19,13 @@ python -m pytest          # chạy test (có từ lượt 1)
 python src/main.py        # chạy toàn bộ thí nghiệm (có sau lượt 7)
 ```
 
+Quay lại video demo `results/demo.mp4` (không bắt buộc, chỉ cần khi muốn tạo lại video):
+
+```bash
+pip install imageio-ffmpeg   # phần vẽ bản đồ đã có sẵn trong gymnasium[toy-text]
+python src/demo.py           # train 8 lần rồi quay 5 cảnh
+```
+
 ## Quy trình làm việc
 Mỗi người làm trên nhánh của mình, không làm thẳng trên `main`. Tên nhánh tự đặt.
 

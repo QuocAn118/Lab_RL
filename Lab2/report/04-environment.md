@@ -7,7 +7,7 @@ Thiết lập cấu hình dùng chung và module đọc thông số môi trườ
 - [pytest.ini](../pytest.ini): cấu hình `pythonpath = src` và `testpaths = tests` giống Lab 1 để test import trực tiếp từ `src/`.
 - [config.py](../src/config.py): khai báo đủ 11 siêu tham số theo bảng trong [02-design.md](../docs/02-design.md), mỗi dòng có chú thích tiếng Việt giải thích mục đích.
 - [env_info.py](../src/env_info.py):
-  - `make_env(map_name="4x4", is_slippery=True)`: map `4x4` dùng `FrozenLake-v1`, map `8x8` dùng `FrozenLake8x8-v1` (để giữ giới hạn 200 bước thay vì 100 bước của `FrozenLake-v1`); tên map lạ báo `ValueError`.
+  - `make_env(map_name="4x4", is_slippery=True, render_mode=None)`: map `4x4` dùng `FrozenLake-v1`, map `8x8` dùng `FrozenLake8x8-v1` (để giữ giới hạn 200 bước thay vì 100 bước của `FrozenLake-v1`); tên map lạ báo `ValueError`. `render_mode` được thêm sau lượt 1 để quay video demo; khi train giữ `None`.
   - `get_env_info(map_name="4x4", is_slippery=True)`: đọc trực tiếp `observation_space.n`, `action_space.n`, `spec.max_episode_steps` và giải mã bản đồ từ `env.unwrapped.desc` để trích xuất danh sách `holes` và `goal`.
 - [test_env_info.py](../tests/test_env_info.py): kiểm tra thông số `4x4`, `8x8`, tính tất định khi `is_slippery=False`, xác suất trượt tại `P[0][2]` khi `is_slippery=True` và báo lỗi `ValueError` với tên map không hợp lệ.
 
