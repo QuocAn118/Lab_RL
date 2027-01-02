@@ -59,7 +59,7 @@ Phần còn lại là các episode hết 100 bước. Tỉ lệ thắng tăng nh
 Để biết mức đó có đúng không, Q học được đã được so với giá trị tối ưu tính bằng Value Iteration trên bảng xác suất `P` của môi trường (tính riêng một lần để đối chiếu, không nằm trong code nộp):
 - Ở cả 11 ô không phải hố hay đích, hành động có Q lớn nhất đều là hành động tối ưu.
 - max Q của ô START là 0,566, giá trị tối ưu là 0,542.
-- Trung bình 11 ô, max Q lệch 0,033. Lệch nhiều nhất là 0,146 ở ô 10. Không phải do thiếu dữ liệu: hành động tốt nhất ở ô này được cập nhật hơn 21.000 lần. Lý do có thể là đi trái từ ô 10 dẫn tới ba ô có giá trị rất khác nhau (ô 6, 9, 14: khoảng 0,36; 0,64; 0,86), nên với α cố định, Q dao động mạnh theo lần trượt gần nhất.
+- Trung bình 11 ô, max Q lệch 0,034. Lệch nhiều nhất là 0,147 ở ô 10. Không phải do thiếu dữ liệu: hành động tốt nhất ở ô này được cập nhật hơn 21.000 lần. Lý do có thể là đi trái từ ô 10 dẫn tới ba ô có giá trị rất khác nhau (ô 6, 9, 14: khoảng 0,36; 0,64; 0,86), nên với α cố định, Q dao động mạnh theo lần trượt gần nhất.
 
 ### Policy học được
 

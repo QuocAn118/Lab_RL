@@ -1,4 +1,6 @@
 """Kiểm thử video demo; tự bỏ qua nếu máy chưa cài thư viện quay video."""
+import json
+
 import numpy as np
 import pytest
 
@@ -71,6 +73,23 @@ def test_play_shows_the_evaluation_episodes():
     # Đổi tỉ lệ của evaluate thành số ván để so với bộ đếm trên video
     wins, falls, timeouts = (round(expected[key] * episodes) for key in ("win", "fall", "timeout"))
     assert f"Thắng {wins}   Rơi hố {falls}   Hết giờ {timeouts}" in status
+
+
+def test_load_rates_uses_main_decay_only(tmp_path):
+    """Tỉ lệ ghi lên video phải tính đúng từ results.json và chỉ lấy mức decay chính.
+
+    Input: tmp_path là thư mục tạm của pytest.
+    Output: không trả về; báo lỗi nếu sai trung bình, độ lệch chuẩn hoặc lẫn mức decay khác.
+    """
+    # Mỗi nhóm có 2 seed thắng 70% và 80%, thêm một lần chạy ở decay khác để làm nhiễu
+    runs = [{"map_name": map_name, "algo": algo, "decay": decay, "win": win}
+            for map_name in config.MAPS for algo in demo.NAMES
+            for decay, win in ((config.EPS_DECAY, 0.7), (config.EPS_DECAY, 0.8), (0.5, 0.0))]
+    path = tmp_path / "results.json"  # File giả, không đụng results.json thật
+    path.write_text(json.dumps({"runs": runs}), encoding="utf-8")
+    # Trung bình của 70% và 80% là 75%, độ lệch chuẩn là 5%
+    expected = {"Q-learning": "75,00% ± 5,00%", "SARSA": "75,00% ± 5,00%"}
+    assert demo.load_rates(path) == {"4x4": expected, "8x8": expected}
 
 
 def test_make_video_writes_mp4(tmp_path):

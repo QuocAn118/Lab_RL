@@ -1,4 +1,5 @@
 """Quay video demo: agent chưa học, rồi Q-learning và SARSA chơi cạnh nhau ở cùng điều kiện."""
+import json
 import sys
 from itertools import zip_longest
 from pathlib import Path
@@ -18,12 +19,7 @@ PLAY_SEED = TRAIN_SEED + 1000  # Giống evaluate.run_one: video chiếu đúng 
 NAMES = {"q_learning": "Q-learning", "sarsa": "SARSA"}  # Tên hiện trên màn hình
 COLORS = {"Agent chưa học": "#6b7280", "Q-learning": "#2563eb", "SARSA": "#ea580c"}  # Cùng màu với learning curve
 
-# Tỉ lệ thắng trung bình ± độ lệch chuẩn qua 5 seed.
-# shortcut: chép tay từ report/08-evaluation.md, đọc từ results.json khi lượt 7 tạo file đó
-RATES = {
-    "4x4": {"Q-learning": "74,58% ± 1,14%", "SARSA": "74,32% ± 0,90%"},
-    "8x8": {"Q-learning": "84,16% ± 2,04%", "SARSA": "87,04% ± 1,57%"},
-}
+RESULTS = Path(__file__).resolve().parents[1] / "results"  # Nơi main.py ghi số liệu và cũng là nơi lưu video
 
 # Mỗi cảnh: map, băng trơn, số ván, số khung hình cho một bước (càng nhỏ càng nhanh), tiêu đề, giải thích
 SCENES = [
@@ -33,6 +29,25 @@ SCENES = [
     ("8x8", False, 2, 12, "Cảnh 4: Map 8x8, băng không trơn", "Cả hai cùng tìm được đường ngắn nhất: 14 bước."),
     ("8x8", True, 4, 2, "Cảnh 5: Map 8x8, băng trơn (tua nhanh)", "Bản đồ lớn hơn, đường tới đích dài hơn."),
 ]
+
+
+def load_rates(path=RESULTS / "results.json"):
+    """Đọc tỉ lệ thắng của cấu hình chính để ghi lên video.
+
+    Input: đường dẫn results.json do main.py tạo.
+    Output: dict {map: {tên agent: "trung bình ± độ lệch chuẩn" qua các seed}}.
+    """
+    runs = json.loads(Path(path).read_text(encoding="utf-8"))["runs"]  # Các lần chạy băng trơn, mỗi seed một dòng
+    rates = {}
+    for map_name in config.MAPS:
+        for algo, name in NAMES.items():
+            # Chỉ lấy mức decay chính, vì video dùng agent train ở mức này
+            wins = [run["win"] for run in runs
+                    if (run["map_name"], run["algo"], run["decay"]) == (map_name, algo, config.EPS_DECAY)]
+            # Đổi sang phần trăm và dùng dấu phẩy thập phân như trong báo cáo
+            text = f"{np.mean(wins):.2%} ± {np.std(wins):.2%}".replace(".", ",")
+            rates.setdefault(map_name, {})[name] = text
+    return rates
 
 
 def play(Q, epsilon, map_name, is_slippery, episodes, hold):
@@ -148,6 +163,7 @@ def make_video(policies, path, scenes=SCENES):
     """
     import imageio_ffmpeg
 
+    win_rates = load_rates()  # Đọc trước khi mở video, thiếu results.json thì báo lỗi ngay
     # Tạo thư mục results/ nếu chưa có
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -166,7 +182,7 @@ def make_video(policies, path, scenes=SCENES):
                 # Q toàn 0 và epsilon = 1 nghĩa là chưa học gì, mọi bước đều ngẫu nhiên
                 agents, epsilon = {"Agent chưa học": np.zeros_like(next(iter(agents.values())))}, 1.0
             # Chỉ cảnh băng trơn của agent đã học mới cần tỉ lệ thắng, băng không trơn luôn thắng
-            rates = RATES[map_name] if is_slippery and number > 0 else {}
+            rates = win_rates[map_name] if is_slippery and number > 0 else {}
 
             # Mỗi agent một luồng khung hình riêng, chạy song song trên màn hình
             streams = [play(Q, epsilon, map_name, is_slippery, episodes, hold) for Q in agents.values()]
@@ -197,7 +213,7 @@ def main():
         policies.setdefault(job[3:], {})[NAMES[job[0]]] = run["Q"]
 
     # Lưu vào Lab2/results dù chạy lệnh từ thư mục nào
-    path = Path(__file__).resolve().parents[1] / "results" / "demo.mp4"
+    path = RESULTS / "demo.mp4"
     print("Đang quay video...")
     make_video(policies, path)
     print(f"Đã lưu {path}")

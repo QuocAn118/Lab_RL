@@ -127,4 +127,4 @@ Do đó ε nên cao lúc đầu, giảm dần và giữ mức sàn nhỏ như th
 - `EPS_END` dương duy trì khám phá; ε không tiến về 0. Kết hợp với learning rate cố định của cấu hình, không khẳng định hội tụ tối ưu từ riêng lịch này.
 - Q-table đầu vào phải hợp lệ và hữu hạn. Module không quét toàn bảng ở mỗi action để tránh chi phí lặp không cần thiết trong hàng trăm nghìn bước train.
 - Khám phá ngẫu nhiên vẫn có thể chọn action nguy hiểm; ε-greedy không bảo đảm an toàn. FrozenLake không phạt reward âm khi rơi hố, nên không mặc định SARSA luôn thắng hoặc an toàn hơn; các phần sau cần báo đúng số đo.
-- AI đã hỗ trợ code, test và báo cáo; ghi nhận tại [11-ai-usage.md](../docs/11-ai-usage.md). Thành viên cần tự đọc, kiểm tra và giải thích được nội dung trước khi nộp.
+- AI đã hỗ trợ code, test và báo cáo; ghi nhận tại [11-ai-usage.md](../docs/11-ai-usage.md).

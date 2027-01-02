@@ -20,7 +20,7 @@ Lab2/
   results/               # results.json, biểu đồ, demo.mp4
   docs/                  # 00-README, 01-define, 02-design, 03-plan,
                          # 04..10: hướng dẫn từng thành viên, 11-ai-usage
-  report/                # 04..10: mỗi thành viên một file báo cáo
+  report/                # 04..10: mỗi thành viên một file báo cáo; BAO-CAO-LAB2.md: bản gộp
 ```
 
 ### Siêu tham số (`config.py`)
@@ -82,6 +82,7 @@ History -> learning curve, decay, safety -> results/ -> report/
 | `decay_experiment.plot_decay(results, path)` | → file PNG |
 | `safety.fall_rates(history, last)` | → dict `all` (cả quá trình train), `last` (`last` episode cuối) |
 | `safety.plot_safety(rates, path)` | → file PNG |
+| `demo.load_rates(path)` | `results.json` → dict map → {tên agent: tỉ lệ thắng ± độ lệch chuẩn}, để ghi lên video |
 | `demo.play(Q, epsilon, map_name, is_slippery, episodes, hold)` | → từng khung hình (ảnh bản đồ, trạng thái, kết quả); chơi đúng các ván đánh giá đầu tiên của `evaluate` |
 | `demo.make_video(policies, path, scenes)` | dict (map, băng trơn) → {tên agent: Q}; danh sách cảnh → file MP4 |
 

@@ -16,7 +16,7 @@ Làm theo lượt: người trước bàn giao xong thì người sau mới bắ
 | Ngoài lượt | Nguyễn Quốc An | `src/demo.py`, test, `results/demo.mp4` | `env_info`, `policy`, `evaluate` | các ván trên video trùng với các ván đầu của `evaluate` | Xong |
 
 ## Sau lượt 7
-Nguyễn Quốc An gộp các file trong `report/` theo thứ tự số, đối chiếu số liệu trong báo cáo với `results/` và kiểm tra lại toàn bộ.
+Nguyễn Quốc An gộp các file trong `report/` theo thứ tự số, đối chiếu số liệu trong báo cáo với `results/` và kiểm tra lại toàn bộ. **Đã xong:** bản gộp là [BAO-CAO-LAB2.md](../report/BAO-CAO-LAB2.md). Khi sửa file báo cáo nào thì sửa cả bản gộp.
 
 ## Điều kiện bàn giao (mọi lượt)
 1. Test của phần mình chạy đạt.
