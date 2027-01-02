@@ -15,8 +15,9 @@ Lab1/
     policy_iteration.py  # 4d
     evaluate.py          # chạy policy trên môi trường thật (4e)
     main.py              # chạy toàn bộ thí nghiệm, ghi results/
+    demo.py              # demo CartPole (chạy riêng, main.py không gọi)
   tests/                 # test_<module>.py
-  results/               # results.json, biểu đồ
+  results/               # results.json, biểu đồ, demo_cartpole.gif
   docs/                  # 00-README, 01-define, 02-design, 03-plan,
                          # 04..10: hướng dẫn từng thành viên, 11-ai-usage
   report/                # 04..10: mỗi thành viên một file báo cáo
@@ -50,6 +51,8 @@ random rollouts -> Transitions -> discretize(bins) -> Model (P̂, R̂)
 | `value_iteration.value_iteration(model, gamma, tol)` | → policy, V, thông tin (số vòng, thời gian) |
 | `policy_iteration.policy_iteration(model, gamma, tol)` | → như trên, thêm số sweep đánh giá |
 | `evaluate.evaluate(policy, bins, episodes, seed)` | → mảng reward |
+| `demo.run_live_demo(agents, bins, ...)` | list (tên, policy hoặc None) → dict tên → list reward; mở cửa sổ xem trực tiếp |
+| `demo.save_comparison_gif(agents, bins, out_path, ...)` | như trên → file GIF, dict tên → số bước |
 
 ### Biểu đồ
 Mỗi người viết hàm vẽ trong module của mình, ảnh lưu vào `results/`. Trục có tên và đơn vị, có chú thích khi nhiều đường.

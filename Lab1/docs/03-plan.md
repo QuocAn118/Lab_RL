@@ -13,6 +13,7 @@ Làm theo lượt: người trước bàn giao xong thì người sau mới bắ
 | 5 | Hồ Hữu An | `src/value_iteration.py`, test, biểu đồ 4, `report/08-value-iteration.md` | `model` | đúng đáp án trên MDP nhỏ tính tay | Xong |
 | 6 | Nguyễn Hoàng Đăng | `src/policy_iteration.py`, test, biểu đồ 5, `report/09-policy-iteration.md` | `model`, `value_iteration` | cùng policy với VI trên MDP nhỏ | Xong |
 | 7 | Phạm Hải Đăng | `src/evaluate.py`, `src/main.py`, test, `results/`, biểu đồ 6, `report/10-evaluation-analysis.md` | tất cả module trên | `python src/main.py` chạy hết và ghi `results/` | Xong |
+| Ngoài lượt | Nguyễn Hoàng Đăng | `src/demo.py`, test, `results/demo_cartpole.gif` | `discretize`, `model`, `value_iteration`, `policy_iteration` | chạy lại ra đúng file GIF đã nộp | Xong |
 
 ## Sau lượt 7
 Các thí nghiệm cần đủ mọi module nên phần số liệu được bổ sung sau:

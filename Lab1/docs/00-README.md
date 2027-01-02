@@ -14,9 +14,16 @@ Làm quen Gymnasium với `CartPole-v1` và `MountainCar-v0`, viết Random Agen
 Các lệnh chạy trong thư mục `Lab1/`.
 
 ```bash
-pip install gymnasium numpy matplotlib pytest
+pip install "gymnasium[classic-control]" numpy matplotlib pytest
 python -m pytest          # chạy test (có từ lượt 1)
 python src/main.py        # chạy toàn bộ thí nghiệm (có sau lượt 7)
+```
+
+Xem demo CartPole so sánh Random Agent, Value Iteration và Policy Iteration (bản quay sẵn: [demo_cartpole.gif](../results/demo_cartpole.gif)):
+
+```bash
+python src/demo.py                                        # mở cửa sổ xem trực tiếp
+python src/demo.py --save-gif results/demo_cartpole.gif   # xuất lại file GIF
 ```
 
 ## Quy trình làm việc
